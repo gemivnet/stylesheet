@@ -10,7 +10,7 @@ const type = tokens.type.groups.flatMap((g) => g.styles.map((s) => `.${s.name} {
 const styles = [...new Set(themes.map((t) => t.split('-')[0]))]
 
 const css = [
-  '/* Stylesheet: generated from tokens.json by scripts/build.mjs. Do not edit. */\n', shared,
+  `/* Stylesheet ${JSON.parse(read('package.json')).version}: generated from tokens.json by scripts/build.mjs. Do not edit. */\n`, shared,
   '/* data-theme="paper" follows the device; "paper-light" or "paper-dark" fixes it. No data-theme means paper. */\n',
   ...styles.map((s) => line(`${s}-light`, `${s === 'paper' ? ':root, ' : ''}[data-theme="${s}"], [data-theme="${s}-light"]`)),
   '@media (prefers-color-scheme: dark) {\n', ...styles.map((s) => line(`${s}-dark`, `${s === 'paper' ? ':root:not([data-theme]), ' : ''}[data-theme="${s}"]`, '  ')), '}\n',

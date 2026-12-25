@@ -1,6 +1,6 @@
 {
   "name": "stylesheet",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "One design system in three styles, for small self-hosted apps.",
   "license": "AGPL-3.0-only",

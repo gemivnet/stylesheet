@@ -13,7 +13,7 @@ One design system in three styles, for small self-hosted apps.
 ## Use it
 
 ```
-npm install https://github.com/gemivnet/stylesheet/archive/refs/tags/v1.0.1.tar.gz
+npm install https://github.com/gemivnet/stylesheet/archive/refs/tags/v1.0.2.tar.gz
 ```
 
 ```html
