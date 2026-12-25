@@ -13,7 +13,7 @@ One design system in three styles, for small self-hosted apps.
 ## Use it
 
 ```
-npm install github:gemivnet/stylesheet#v1.0.0
+npm install https://github.com/gemivnet/stylesheet/archive/refs/tags/v1.0.1.tar.gz
 ```
 
 ```html
@@ -42,4 +42,4 @@ Edit `tokens.json`, `src/` or `components/`, then run `npm run build` and `npm r
 
 ## License
 
-MIT
+AGPL-3.0-only. See [LICENSE](LICENSE).

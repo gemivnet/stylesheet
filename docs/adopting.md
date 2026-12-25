@@ -3,7 +3,7 @@
 The source is the public repository [gemivnet/stylesheet](https://github.com/gemivnet/stylesheet). Change it there, not on this page: a rebuild replaces this page's files.
 
 ```
-npm install github:gemivnet/stylesheet#v1.0.0
+npm install https://github.com/gemivnet/stylesheet/archive/refs/tags/v1.0.1.tar.gz
 ```
 
 ## Any web app

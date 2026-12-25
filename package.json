@@ -1,9 +1,9 @@
 {
   "name": "stylesheet",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "One design system in three styles, for small self-hosted apps.",
-  "license": "MIT",
+  "license": "AGPL-3.0-only",
   "repository": "github:gemivnet/stylesheet",
   "type": "module",
   "sideEffects": ["*.css", "./dist/stylesheet.js"],
