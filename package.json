@@ -1,0 +1,21 @@
+{
+  "name": "stylesheet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "One design system in three styles, for small self-hosted apps.",
+  "license": "MIT",
+  "repository": "github:gemivnet/stylesheet",
+  "type": "module",
+  "sideEffects": ["*.css", "./dist/stylesheet.js"],
+  "exports": {
+    "./stylesheet.css": "./dist/stylesheet.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./tokens.json",
+    "./browser": "./dist/stylesheet.js",
+    "./react": { "types": "./src/index.d.ts", "default": "./dist/react.mjs" }
+  },
+  "files": ["dist", "src/index.d.ts", "tokens.json", "icons"],
+  "peerDependencies": { "react": ">=18" },
+  "peerDependenciesMeta": { "react": { "optional": true } },
+  "scripts": { "build": "node scripts/build.mjs", "check": "node scripts/check.mjs" }
+}

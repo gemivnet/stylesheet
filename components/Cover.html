@@ -1,0 +1,52 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stylesheet</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: var(--page); color: var(--ink); font-family: var(--font-sans); overflow: hidden; }
+  .cover { position: relative; width: 960px; height: 288px; overflow: hidden; }
+  .cover svg { position: absolute; top: 0; left: 480px; display: block; }
+  .paper { fill: var(--accent-pine); rx: var(--radius-xl); } .crisp { fill: var(--accent-azure); rx: var(--radius-lg); } .soft { fill: var(--accent-coral); rx: var(--radius-2xl); }
+  .deep { fill: var(--ink); rx: var(--radius-lg); } .gold { fill: var(--accent-gold); rx: var(--radius-2xl); }
+  .cut { fill: var(--page); }
+  .words { position: absolute; left: var(--space-6); bottom: var(--space-6); max-width: 440px; }
+  .name { margin: 0; font-size: 70px; line-height: .95; font-weight: 700; letter-spacing: -.04em; color: var(--ink); }
+  .tag { margin: var(--space-3) 0 0 4px; font-size: 14px; line-height: 20px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="cover">
+<svg viewBox="0 0 480 288" width="480" height="288" aria-hidden="true">
+<!--
+  blocks      accent-pine 144x240, accent-azure 144x192, accent-coral 144x144, ink 144x48 strip, accent-gold 48x48: about a third of the cover
+  arrangement three sheets hanging from the top edge at falling lengths, one per style; ink and gold fill the steps below
+  pattern     ledger rows cut out of each sheet in page color, because every app is a sheet of rows: label left, figure right
+  scales      sides in space-5 and space-7 multiples; gutters space-3; corners radius-xl (Paper), radius-lg (Crisp), radius-2xl (Soft); rows space-2 tall
+-->
+<rect class="paper" x="0" y="-24" width="144" height="264" rx="14"/>
+<rect class="crisp" x="156" y="-24" width="144" height="216" rx="10"/>
+<rect class="soft" x="312" y="-24" width="144" height="168" rx="20"/>
+<rect class="deep" x="156" y="204" width="144" height="36" rx="10"/>
+<rect class="gold" x="312" y="156" width="84" height="84" rx="20"/>
+<g class="cut">
+<rect x="24" y="48" width="56" height="8" rx="4"/><rect x="96" y="48" width="24" height="8" rx="4"/>
+<rect x="24" y="96" width="40" height="8" rx="4"/><rect x="104" y="96" width="16" height="8" rx="4"/>
+<rect x="24" y="144" width="64" height="8" rx="4"/><rect x="96" y="144" width="24" height="8" rx="4"/>
+<rect x="24" y="192" width="32" height="8" rx="4"/><rect x="88" y="192" width="32" height="8" rx="4"/>
+<rect x="180" y="48" width="48" height="8" rx="2"/><rect x="252" y="48" width="24" height="8" rx="2"/>
+<rect x="180" y="96" width="64" height="8" rx="2"/><rect x="260" y="96" width="16" height="8" rx="2"/>
+<rect x="180" y="144" width="40" height="8" rx="2"/><rect x="244" y="144" width="32" height="8" rx="2"/>
+<rect x="336" y="48" width="56" height="8" rx="4"/><rect x="408" y="48" width="24" height="8" rx="4"/>
+<rect x="336" y="96" width="40" height="8" rx="4"/><rect x="400" y="96" width="32" height="8" rx="4"/>
+</g>
+</svg>
+<div class="words">
+<h1 class="name">Stylesheet</h1>
+<p class="tag">One design system in three styles.</p>
+</div>
+</div>
+</body>
+</html>

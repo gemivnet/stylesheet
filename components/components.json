@@ -1,0 +1,147 @@
+[
+ {
+  "name": "Icon",
+  "group": "Media",
+  "subtitle": "24px line icons in one stroke",
+  "height": 155
+ },
+ {
+  "name": "Button",
+  "group": "Actions",
+  "subtitle": "Quiet by default, one primary a view",
+  "height": 269
+ },
+ {
+  "name": "IconButton",
+  "group": "Actions",
+  "subtitle": "Square button for well-known icons",
+  "height": 105
+ },
+ {
+  "name": "Confirm",
+  "group": "Actions",
+  "subtitle": "Asks once, in place",
+  "height": 213
+ },
+ {
+  "name": "Segmented",
+  "group": "Actions",
+  "subtitle": "Pick one of two to four views",
+  "height": 105
+ },
+ {
+  "name": "Chip",
+  "group": "Actions",
+  "subtitle": "A filter that is on or off",
+  "height": 89
+ },
+ {
+  "name": "Field",
+  "group": "Forms",
+  "subtitle": "Label, control, hint or error",
+  "height": 408
+ },
+ {
+  "name": "Checkbox",
+  "group": "Forms",
+  "subtitle": "A yes or no setting",
+  "height": 153
+ },
+ {
+  "name": "AppShell",
+  "group": "Layout",
+  "subtitle": "Menu and page",
+  "height": 1139,
+  "stacked": true
+ },
+ {
+  "name": "PageHeader",
+  "group": "Layout",
+  "subtitle": "Title, one line, main action",
+  "height": 198
+ },
+ {
+  "name": "Panel",
+  "group": "Layout",
+  "subtitle": "The card everything sits in",
+  "height": 286
+ },
+ {
+  "name": "Tabs",
+  "group": "Layout",
+  "subtitle": "Sections of one page, as links",
+  "height": 102
+ },
+ {
+  "name": "DataTable",
+  "group": "Data",
+  "subtitle": "Sorts, and says how much it shows",
+  "height": 380
+ },
+ {
+  "name": "RowList",
+  "group": "Data",
+  "subtitle": "Label left, figure right",
+  "height": 348
+ },
+ {
+  "name": "KeyValue",
+  "group": "Data",
+  "subtitle": "Labelled facts, empty ones left out",
+  "height": 226
+ },
+ {
+  "name": "Stat",
+  "group": "Data",
+  "subtitle": "One figure and what it means",
+  "height": 254
+ },
+ {
+  "name": "Meter",
+  "group": "Data",
+  "subtitle": "A value against a limit",
+  "height": 138
+ },
+ {
+  "name": "BarChart",
+  "group": "Data",
+  "subtitle": "Amounts per period, stacked",
+  "height": 350
+ },
+ {
+  "name": "LineChart",
+  "group": "Data",
+  "subtitle": "A measure over time",
+  "height": 350
+ },
+ {
+  "name": "Tag",
+  "group": "Status",
+  "subtitle": "One word of status",
+  "height": 114
+ },
+ {
+  "name": "Banner",
+  "group": "Status",
+  "subtitle": "A message that stays",
+  "height": 342
+ },
+ {
+  "name": "Note",
+  "group": "Status",
+  "subtitle": "Says what just happened, then goes",
+  "height": 217
+ },
+ {
+  "name": "Dialog",
+  "group": "Status",
+  "subtitle": "One question, two buttons",
+  "height": 233
+ },
+ {
+  "name": "EmptyState",
+  "group": "Status",
+  "subtitle": "Why there is nothing here",
+  "height": 278
+ }
+]

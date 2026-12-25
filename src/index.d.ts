@@ -1,0 +1,58 @@
+import type * as React from 'react'
+type Node = React.ReactNode
+export type Tone = 'good' | 'info' | 'warn' | 'bad'
+export type IconName = 'home' | 'food' | 'weight' | 'activity' | 'more' | 'plus' | 'check' | 'chevL' | 'chevR' | 'chevD' | 'search' | 'camera' | 'flame' | 'link' | 'star' | 'bell' | 'edit' | 'trend' | 'walk' | 'gear' | 'info' | 'drop' | 'close'
+export type Option = string | { value: string; label: string }
+export type DataColor = 'blue' | 'orange' | 'violet' | 'teal' | 'green' | 'slate' | 'pink' | 'neutral'
+
+export interface IconProps { name: IconName; size?: number; label?: string }
+export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'size'> { variant?: 'quiet' | 'primary' | 'ghost' | 'danger' | 'delete'; size?: 'sm'; icon?: IconName; href?: string }
+export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> { icon: IconName; label: string; variant?: ButtonProps['variant'] }
+export interface ConfirmProps { question: string; action: string; onConfirm?: () => void; size?: 'sm'; defaultAsking?: boolean; children: Node }
+export interface SegmentedProps { label: string; options: Option[]; value: string; onChange?: (value: string) => void }
+export interface ChipProps { on?: boolean; onChange?: (on: boolean) => void; children: Node }
+export interface FieldProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'prefix'> { label: string; hint?: string; error?: string; prefix?: Node; suffix?: Node; options?: Option[]; multiline?: boolean }
+export interface CheckboxProps extends React.InputHTMLAttributes<HTMLInputElement> { children: Node }
+export interface AppShellProps { name: string; logo?: Node; home?: string; nav: { label: string; href: string; icon?: IconName; count?: number; current?: boolean }[]; minHeight?: number; children: Node }
+export interface PageHeaderProps { title: string; actions?: Node; children?: Node }
+export interface PanelProps { title?: string; count?: number | string; actions?: Node; folds?: boolean; defaultOpen?: boolean; children?: Node }
+export interface Tab { label: string; href: string; count?: number; current?: boolean }
+export interface TabsProps { label?: string; tabs: Tab[]; onSelect?: (tab: Tab) => void }
+export interface DataTableProps<Row = any> { caption?: string; columns: { key: string; label: string; number?: boolean; sort?: false; render?: (row: Row) => Node }[]; rows: Row[]; defaultSort?: { key: string; desc?: boolean }; pageSize?: number; empty?: string }
+export interface RowListProps { rows: { id?: string | number; label: Node; sub?: Node; tag?: Node; value?: Node }[] }
+export interface KeyValueProps { rows: [string, Node][] }
+export interface StatProps { label: string; value: Node; hero?: boolean; children?: Node }
+export interface MeterProps { label: string; value: number; max: number; mark?: number; text?: string }
+export interface ChartProps { label: string; labels: string[]; series: { label: string; values: (number | null)[]; color?: DataColor }[]; limit?: number; limitLabel?: string; format?: (n: number) => string; height?: number }
+export type BarChartProps = ChartProps
+export interface LineChartProps extends ChartProps { fit?: boolean }
+export interface TagProps { tone?: Tone; icon?: IconName; children: Node }
+export interface BannerProps { tone?: Tone; action?: Node; children: Node }
+export interface NoteProps { tone?: Tone; onUndo?: () => void; children: Node }
+export interface DialogProps { open?: boolean; onClose?: () => void; title: string; actions?: Node; still?: boolean; children?: Node }
+export interface EmptyStateProps { icon?: IconName; action?: Node; children: Node }
+
+export declare function Icon(props: IconProps): React.ReactElement
+export declare function Button(props: ButtonProps): React.ReactElement
+export declare function IconButton(props: IconButtonProps): React.ReactElement
+export declare function Confirm(props: ConfirmProps): React.ReactElement
+export declare function Segmented(props: SegmentedProps): React.ReactElement
+export declare function Chip(props: ChipProps): React.ReactElement
+export declare function Field(props: FieldProps): React.ReactElement
+export declare function Checkbox(props: CheckboxProps): React.ReactElement
+export declare function AppShell(props: AppShellProps): React.ReactElement
+export declare function PageHeader(props: PageHeaderProps): React.ReactElement
+export declare function Panel(props: PanelProps): React.ReactElement
+export declare function Tabs(props: TabsProps): React.ReactElement
+export declare function DataTable(props: DataTableProps): React.ReactElement
+export declare function RowList(props: RowListProps): React.ReactElement
+export declare function KeyValue(props: KeyValueProps): React.ReactElement
+export declare function Stat(props: StatProps): React.ReactElement
+export declare function Meter(props: MeterProps): React.ReactElement
+export declare function BarChart(props: BarChartProps): React.ReactElement
+export declare function LineChart(props: LineChartProps): React.ReactElement
+export declare function Tag(props: TagProps): React.ReactElement
+export declare function Banner(props: BannerProps): React.ReactElement
+export declare function Note(props: NoteProps): React.ReactElement
+export declare function Dialog(props: DialogProps): React.ReactElement
+export declare function EmptyState(props: EmptyStateProps): React.ReactElement

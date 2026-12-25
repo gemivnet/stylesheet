@@ -1,0 +1,67 @@
+// tokens.json + src/ + components/ -> dist/ (what apps install) and out/project/ (the design system page's files).
+import fs from 'node:fs'
+import path from 'node:path'
+import { root, read, write, tokens, themes, accents } from './lib.mjs'
+
+const line = (t, sel, indent = '') => `${indent}${sel} { ${[...tokens.color.tokens, ...tokens.shadow.tokens].map((c) => `--${c.name}: ${c.value[t]};`).join(' ')} }\n`
+const flat = ['spacing', 'radius', 'size', 'breakpoint'].flatMap((k) => tokens[k].tokens)
+const shared = `:root { ${flat.map((c) => `--${c.name}: ${c.value};`).join(' ')} ${Object.entries(tokens.type.families).map(([k, v]) => `--font-${k}: ${v};`).join(' ')} }\n`
+const type = tokens.type.groups.flatMap((g) => g.styles.map((s) => `.${s.name} { font: ${s.fontWeight} ${s.fontSize}/${s.lineHeight} var(--font-${g.family}); letter-spacing: ${s.letterSpacing ?? 'normal'}; }\n`)).join('')
+const styles = [...new Set(themes.map((t) => t.split('-')[0]))]
+
+const css = [
+  '/* Stylesheet: generated from tokens.json by scripts/build.mjs. Do not edit. */\n', shared,
+  '/* data-theme="paper" follows the device; "paper-light" or "paper-dark" fixes it. No data-theme means paper. */\n',
+  ...styles.map((s) => line(`${s}-light`, `${s === 'paper' ? ':root, ' : ''}[data-theme="${s}"], [data-theme="${s}-light"]`)),
+  '@media (prefers-color-scheme: dark) {\n', ...styles.map((s) => line(`${s}-dark`, `${s === 'paper' ? ':root:not([data-theme]), ' : ''}[data-theme="${s}"]`, '  ')), '}\n',
+  ...styles.map((s) => line(`${s}-dark`, `[data-theme="${s}-dark"]`)), type,
+].join('')
+
+const accentCss = accents.map((a) => `[data-accent="${a}"] { --accent: var(--accent-${a}); --on-accent: var(--on-accent-${a}); --accent-ink: var(--accent-ink-${a}); --accent-soft: color-mix(in srgb, var(--accent-ink-${a}) 12%, var(--surface)); }\n`).join('')
+const sheet = read('src/sheet.css').replace(/(\/\* accents:start[^\n]*\n)[\s\S]*?(\/\* accents:end \*\/)/, `$1${accentCss}$2`)
+const icons = JSON.parse(read('icons/icons.json'))
+const js = read('src/sheet.js').replace(/\{\} \/\* icons[^*]*\*\//, JSON.stringify(icons))
+
+const meta = JSON.parse(read('components/components.json'))
+const names = meta.map((c) => c.name)
+write('dist/tokens.css', css)
+write('dist/components.css', sheet)
+write('dist/stylesheet.css', css + sheet)
+write('dist/stylesheet.js', js)
+write('dist/react.mjs', `import * as React from 'react'\nconst window = { React };\n${js}\nexport const { ${names.join(', ')} } = window.Stylesheet\n`)
+for (const [n, d] of Object.entries(icons)) write(`icons/${n}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7a7a74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>\n`)
+
+// The design system page
+const out = (p, s) => write(`out/project/${p}`, s)
+fs.rmSync(path.join(root, 'out'), { recursive: true, force: true })
+out('tokens.json', read('tokens.json'))
+out('README.md', read('docs/guide.md'))
+out('adopting.md', read('docs/adopting.md'))
+if (fs.existsSync(path.join(root, 'private/apps.md'))) out('apps.md', read('private/apps.md')) // which app uses what; not in the public repo
+out('components/bundle.css', sheet)
+out('components/bundle.js', `/* @ds-bundle: ${JSON.stringify({ format: 4, namespace: 'Stylesheet', components: names.map((name) => ({ name })) })} */\n${js}`)
+out('components/index.d.ts', read('src/index.d.ts'))
+out('components/Cover/preview.html', read('components/Cover.html'))
+const examples = read('components/examples.js')
+for (const c of meta) {
+  out(`components/${c.name}/README.md`, read(`components/${c.name}.md`))
+  const body = new RegExp(`// ${c.name}\\n([\\s\\S]*?)\\n// end`).exec(examples)?.[1]
+  if (!body) throw new Error(`no example for ${c.name}`)
+  out(`components/${c.name}/preview.html`, `<!-- @dsCard group="${c.group}" height=${c.height} width=1080 subtitle="${c.subtitle}" -->
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>${c.name}</title></head>
+<body>
+<div id="root"></div>
+<script>
+var S = window.Stylesheet, h = React.createElement, useState = React.useState;
+function Example() {
+${body}
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(S.ThreeStyles, { example: Example${c.stacked ? ', stacked: true' : ''} }));
+</script>
+</body>
+</html>
+`)
+}
+console.log(`${names.length} components, ${themes.length} themes, ${accents.length} accents, ${Object.keys(icons).length} icons`)
