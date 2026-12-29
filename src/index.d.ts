@@ -14,7 +14,7 @@ export interface ChipProps { on?: boolean; onChange?: (on: boolean) => void; chi
 export interface FieldProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'prefix'> { label: string; hint?: string; error?: string; prefix?: Node; suffix?: Node; options?: Option[]; multiline?: boolean; compact?: boolean }
 export interface CheckboxProps extends React.InputHTMLAttributes<HTMLInputElement> { children: Node }
 export interface SwitchProps extends React.InputHTMLAttributes<HTMLInputElement> { children: Node }
-export interface SheetProps { open?: boolean; onClose?: () => void; title: string; modal?: boolean; still?: boolean; children?: Node }
+export interface SheetProps { open?: boolean; onClose: () => void; title: string; modal?: boolean; still?: boolean; children?: Node }
 export interface WellProps { className?: string; children?: Node }
 export interface DotProps { tone?: Tone; label?: string }
 export interface ProgressProps { label: string; value: number; max?: number; behind?: number; text?: string }

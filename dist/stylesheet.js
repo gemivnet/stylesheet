@@ -189,17 +189,32 @@
       h('h2', { id: id }, p.title), p.children, h('div', { className: 'ss-dialog-actions' }, p.actions))
   }
 
+  /* Controlled by `open`: Close and Escape only ask, through onClose. The sheet closes when open turns false, so a parent
+     that says no keeps it open and nothing gets stuck. */
   function Sheet(p) {
-    var ref = R.useRef(null), id = R.useId()
+    var ref = R.useRef(null), id = R.useId(), again = R.useState(0)
+    var modal = !!p.modal
     R.useEffect(function () {
       var d = ref.current
       if (p.still || !d) return
-      if (p.open && !d.open) { if (p.modal) d.showModal(); else d.show() }
-      if (!p.open && d.open) d.close()
-    }, [p.open, p.still, p.modal])
-    var close = function () { if (ref.current) ref.current.close() }
-    return h('dialog', { ref: ref, className: cx('ss-sheet', p.still && 'ss-sheet-still'), open: p.still ? true : undefined, 'aria-labelledby': id, onClose: p.onClose, onKeyDown: p.modal ? undefined : function (e) { if (e.key === 'Escape') close() } },
-      h('div', { className: 'ss-sheet-head' }, h('h2', { id: id }, p.title), h(IconButton, { icon: 'close', label: 'Close', variant: 'ghost', onClick: close })), p.children)
+      if (d.open && (!p.open || d.ssModal !== modal)) d.close()
+      if (p.open && !d.open) { d.ssModal = modal; if (modal) d.showModal(); else d.show() }
+    })
+    /* taken off the page while open: close first, so focus goes back where it came from */
+    R.useLayoutEffect(function () {
+      var d = ref.current
+      return function () { if (!p.still && d && d.open) d.close() }
+    }, [])
+    var ask = function () { if (p.onClose) p.onClose() }
+    var mine = function (e) { return e.target === ref.current }
+    return h('dialog', { ref: ref, className: cx('ss-sheet', p.still && 'ss-sheet-still'), open: p.still ? true : undefined, 'aria-labelledby': id,
+      /* Escape on a modal sheet */
+      onCancel: function (e) { if (mine(e) && e.cancelable) { e.preventDefault(); ask() } },
+      /* closed by the browser and not by us (a second Escape, a form with method="dialog"): tell the parent, then follow it */
+      onClose: function (e) { if (mine(e) && p.open && !ref.current.open) { ask(); again[1](function (n) { return n + 1 }) } },
+      /* Escape on a sheet that is not modal, while focus is in it */
+      onKeyDown: function (e) { if (!modal && !p.still && e.key === 'Escape' && !e.defaultPrevented && e.target.closest('dialog') === ref.current) { e.preventDefault(); ask() } } },
+      h('div', { className: 'ss-sheet-head' }, h('h2', { id: id }, p.title), h(IconButton, { icon: 'close', label: 'Close', variant: 'ghost', onClick: ask })), p.children)
   }
 
   function Well(p) { return h('div', { className: cx('ss-well', p.className) }, p.children) }

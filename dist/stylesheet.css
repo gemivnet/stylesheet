@@ -330,6 +330,7 @@ select.ss-input-sm { padding-right: 30px; background-position: right 8px center;
 textarea.ss-input-sm { min-height: 64px; }
 [data-theme^="soft"] .ss-input-sm { min-height: 36px; padding-inline: 12px; }
 [data-theme^="soft"] select.ss-input-sm { padding-right: 30px; }
+[data-theme^="soft"] textarea.ss-input-sm { min-height: 64px; }
 
 /* Switch: a setting that takes effect at once. */
 .ss-switch { display: flex; align-items: center; gap: var(--space-2); cursor: pointer; }
@@ -375,4 +376,5 @@ textarea.ss-input-sm { min-height: 64px; }
   .ss-switch input:checked::before { background: HighlightText; }
   .ss-dot, .ss-progress, .ss-progress > * { forced-color-adjust: none; }
   .ss-sheet { border: 1px solid; }
+  .ss-well { border: 1px solid; }
 }
