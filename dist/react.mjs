@@ -136,6 +136,32 @@ const window = { React };
       p.mark != null && h('div', { className: 'ss-meter-mark', style: { left: Math.min(100, p.mark / top * 100) + '%' } }))
   }
 
+  function Choice(p) {
+    var a = Object.assign({ type: 'button' }, rest(p, ['state', 'hotkey', 'className', 'children']))
+    a.className = cx('ss-btn ss-choice', p.state && 'ss-' + p.state, p.className)
+    return h('button', a, p.hotkey && h(Key, null, p.hotkey), h('span', null, p.children),
+      p.state && p.state !== 'picked' && h('span', { className: 'ss-sr' }, p.state === 'right' ? ', right' : ', wrong'))
+  }
+
+  function Key(p) { return h('kbd', { className: 'ss-key', 'aria-hidden': true }, p.children) }
+
+  function ActionBar(p) { return h('div', { className: cx('ss-actionbar', p.className) }, p.children) }
+
+  var SPLIT = ['blue', 'orange', 'teal', 'violet', 'neutral'].map(function (c) { return 'var(--data-' + c + ')' })
+  function SplitBar(p) {
+    var parts = p.parts.filter(function (x) { return x.value > 0 }), format = p.format || String
+    var color = function (x) { return x.color || SPLIT[p.parts.indexOf(x) % SPLIT.length] }
+    return h('div', { className: 'ss-split' },
+      h('div', { className: 'ss-split-bar', role: 'img', 'aria-label': (p.label ? p.label + ': ' : '') + parts.map(function (x) { return x.label + ' ' + format(x.value) }).join(', ') },
+        parts.map(function (x) { return h('span', { key: x.label, style: { flexGrow: x.value, background: color(x) } }) })),
+      h('div', { className: 'ss-legend', 'aria-hidden': true }, parts.map(function (x) { return h('span', { key: x.label }, h('i', { className: 'ss-swatch', style: { background: color(x) } }), x.label, h('b', null, format(x.value))) }), p.total && h('span', null, p.total)))
+  }
+
+  function Ring(p) {
+    var v = Math.max(0, Math.min(100, (p.value || 0) / (p.max || 100) * 100))
+    return h('div', { className: 'ss-ring', role: 'img', 'aria-label': p.label + ': ' + p.text, style: { '--value': v } }, h('div', { 'aria-hidden': true }, h('strong', null, p.text), p.children))
+  }
+
   function Tag(p) {
     return h('span', { className: cx('ss-tag', p.tone && 'ss-' + p.tone) }, p.tone && h(Icon, { name: p.icon || TONE_ICON[p.tone], size: 13 }), p.children)
   }
@@ -248,7 +274,7 @@ const window = { React };
     }))
   }
 
-  window.Stylesheet = { Icon: Icon, Button: Button, IconButton: IconButton, Confirm: Confirm, Segmented: Segmented, Chip: Chip, Field: Field, Checkbox: Checkbox, AppShell: AppShell, PageHeader: PageHeader, Panel: Panel, Tabs: Tabs, DataTable: DataTable, RowList: RowList, KeyValue: KeyValue, Stat: Stat, Meter: Meter, BarChart: BarChart, LineChart: LineChart, Tag: Tag, Banner: Banner, Note: Note, Dialog: Dialog, EmptyState: EmptyState, ThreeStyles: ThreeStyles, iconNames: Object.keys(ICONS) }
+  window.Stylesheet = { Icon: Icon, Button: Button, IconButton: IconButton, Confirm: Confirm, Segmented: Segmented, Chip: Chip, Field: Field, Checkbox: Checkbox, AppShell: AppShell, PageHeader: PageHeader, Panel: Panel, Tabs: Tabs, DataTable: DataTable, RowList: RowList, KeyValue: KeyValue, Stat: Stat, Meter: Meter, Choice: Choice, Key: Key, ActionBar: ActionBar, SplitBar: SplitBar, Ring: Ring, BarChart: BarChart, LineChart: LineChart, Tag: Tag, Banner: Banner, Note: Note, Dialog: Dialog, EmptyState: EmptyState, ThreeStyles: ThreeStyles, iconNames: Object.keys(ICONS) }
 })()
 
-export const { Icon, Button, IconButton, Confirm, Segmented, Chip, Field, Checkbox, AppShell, PageHeader, Panel, Tabs, DataTable, RowList, KeyValue, Stat, Meter, BarChart, LineChart, Tag, Banner, Note, Dialog, EmptyState } = window.Stylesheet
+export const { Icon, Button, IconButton, Confirm, Segmented, Choice, Key, Chip, Field, Checkbox, AppShell, PageHeader, ActionBar, Panel, Tabs, DataTable, RowList, KeyValue, Stat, Meter, SplitBar, Ring, BarChart, LineChart, Tag, Banner, Note, Dialog, EmptyState } = window.Stylesheet

@@ -65,6 +65,21 @@ return h('div', { className: 'ss-stack' }, h(S.Stat, { label: 'Left this month',
 // Meter
 return h('div', { className: 'ss-stack' }, h('div', null, h('div', { className: 'ss-label' }, 'Groceries, $310 of $500'), h(S.Meter, { label: 'Groceries', value: 310, max: 500, mark: 350, text: '$310 of $500' })), h('div', null, h('div', { className: 'ss-label' }, 'Eating out, $62 over $150'), h(S.Meter, { label: 'Eating out', value: 212, max: 150, text: '$62 over $150' })))
 // end
+// Choice
+return h('div', { className: 'ss-stack' }, h(S.Choice, { hotkey: '1' }, 'house'), h(S.Choice, { state: 'picked' }, 'kitchen'), h(S.Choice, { state: 'right', disabled: true }, 'garden'), h(S.Choice, { state: 'wrong', disabled: true }, 'street'))
+// end
+// Key
+return h('div', { className: 'ss-row' }, h(S.Button, { variant: 'primary' }, 'Continue ', h(S.Key, null, 'Enter')), h(S.Button, null, 'Skip ', h(S.Key, null, 'Esc')))
+// end
+// ActionBar
+return h(S.ActionBar, null, h(S.Button, { variant: 'primary' }, 'Continue'), h(S.Button, { variant: 'ghost' }, 'Not now'))
+// end
+// SplitBar
+return h(S.Panel, { title: 'Contacts' }, h(S.SplitBar, { label: 'Contacts', total: 'of 312', parts: [{ label: 'Confirmed', value: 210 }, { label: 'Waiting', value: 72 }, { label: 'Not sent', value: 30 }] }))
+// end
+// Ring
+return h(S.Ring, { label: 'Words known', value: 62, text: '62%' }, 'known')
+// end
 // BarChart
 return h(S.Panel, { title: 'Spending by month' }, h(S.BarChart, { label: 'Spending by month, January to June', labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'], limit: 500, limitLabel: 'Budget', format: function (n) { return '$' + n }, series: [{ label: 'Everyday', values: [320, 290, 410, 360, 300, 340] }, { label: 'Eating out', values: [90, 120, 160, 80, 110, 95] }] }))
 // end

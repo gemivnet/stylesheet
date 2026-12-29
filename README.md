@@ -6,14 +6,14 @@ One design system in three styles, for small self-hosted apps.
 
 - **Three styles.** Paper for reading and records, Crisp for tools and dashboards, Soft for phone apps. Every component works in all three, in light and dark.
 - **Eleven accents.** Each app picks one, so you can tell them apart.
-- **24 components** as plain CSS classes, with thin React wrappers.
+- **29 components** as plain CSS classes, with thin React wrappers.
 - **The device's own font.** Nothing to download, works offline.
 - **Checked contrast.** `npm run check` tests every text and background pair in all six themes: 4.5:1 for text, 3:1 for control borders and chart marks.
 
 ## Use it
 
 ```
-npm install https://github.com/gemivnet/stylesheet/archive/refs/tags/v1.0.2.tar.gz
+npm install https://github.com/gemivnet/stylesheet/archive/refs/tags/v1.1.0.tar.gz
 ```
 
 ```html

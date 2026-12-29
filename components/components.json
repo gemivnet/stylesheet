@@ -30,6 +30,18 @@
   "height": 105
  },
  {
+  "name": "Choice",
+  "group": "Actions",
+  "subtitle": "An answer to pick, right or wrong",
+  "height": 300
+ },
+ {
+  "name": "Key",
+  "group": "Actions",
+  "subtitle": "The shortcut for a button",
+  "height": 105
+ },
+ {
   "name": "Chip",
   "group": "Actions",
   "subtitle": "A filter that is on or off",
@@ -59,6 +71,12 @@
   "group": "Layout",
   "subtitle": "Title, one line, main action",
   "height": 198
+ },
+ {
+  "name": "ActionBar",
+  "group": "Layout",
+  "subtitle": "The next step, under the thumb",
+  "height": 170
  },
  {
   "name": "Panel",
@@ -101,6 +119,18 @@
   "group": "Data",
   "subtitle": "A value against a limit",
   "height": 138
+ },
+ {
+  "name": "SplitBar",
+  "group": "Data",
+  "subtitle": "How a whole divides",
+  "height": 200
+ },
+ {
+  "name": "Ring",
+  "group": "Data",
+  "subtitle": "One share of a whole",
+  "height": 190
  },
  {
   "name": "BarChart",

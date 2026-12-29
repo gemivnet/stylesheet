@@ -31,6 +31,11 @@ export interface BannerProps { tone?: Tone; action?: Node; children: Node }
 export interface NoteProps { tone?: Tone; onUndo?: () => void; children: Node }
 export interface DialogProps { open?: boolean; onClose?: () => void; title: string; actions?: Node; still?: boolean; children?: Node }
 export interface EmptyStateProps { icon?: IconName; action?: Node; children: Node }
+export interface ChoiceProps extends React.ButtonHTMLAttributes<HTMLButtonElement> { state?: 'picked' | 'right' | 'wrong'; hotkey?: string }
+export interface KeyProps { children: Node }
+export interface ActionBarProps { className?: string; children: Node }
+export interface SplitBarProps { label?: string; parts: { label: string; value: number; color?: string }[]; total?: string; format?: (n: number) => string }
+export interface RingProps { label: string; value: number; max?: number; text: string; children?: Node }
 
 export declare function Icon(props: IconProps): React.ReactElement
 export declare function Button(props: ButtonProps): React.ReactElement
@@ -49,6 +54,11 @@ export declare function RowList(props: RowListProps): React.ReactElement
 export declare function KeyValue(props: KeyValueProps): React.ReactElement
 export declare function Stat(props: StatProps): React.ReactElement
 export declare function Meter(props: MeterProps): React.ReactElement
+export declare function Choice(props: ChoiceProps): React.ReactElement
+export declare function Key(props: KeyProps): React.ReactElement
+export declare function ActionBar(props: ActionBarProps): React.ReactElement
+export declare function SplitBar(props: SplitBarProps): React.ReactElement
+export declare function Ring(props: RingProps): React.ReactElement
 export declare function BarChart(props: BarChartProps): React.ReactElement
 export declare function LineChart(props: LineChartProps): React.ReactElement
 export declare function Tag(props: TagProps): React.ReactElement
