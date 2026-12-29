@@ -173,5 +173,35 @@
   "group": "Status",
   "subtitle": "Why there is nothing here",
   "height": 278
+ },
+ {
+  "name": "Switch",
+  "group": "Forms",
+  "subtitle": "On or off, at once",
+  "height": 150
+ },
+ {
+  "name": "Progress",
+  "group": "Data",
+  "subtitle": "How far a job is",
+  "height": 170
+ },
+ {
+  "name": "Dot",
+  "group": "Status",
+  "subtitle": "A mark of status beside words",
+  "height": 105
+ },
+ {
+  "name": "Well",
+  "group": "Layout",
+  "subtitle": "A quiet box inside a card",
+  "height": 190
+ },
+ {
+  "name": "Sheet",
+  "group": "Status",
+  "subtitle": "Rises from the bottom edge",
+  "height": 260
  }
 ]

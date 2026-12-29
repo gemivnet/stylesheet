@@ -1,18 +1,23 @@
 import type * as React from 'react'
 type Node = React.ReactNode
 export type Tone = 'good' | 'info' | 'warn' | 'bad'
-export type IconName = 'home' | 'food' | 'weight' | 'activity' | 'more' | 'plus' | 'check' | 'chevL' | 'chevR' | 'chevD' | 'search' | 'camera' | 'flame' | 'link' | 'star' | 'bell' | 'edit' | 'trend' | 'walk' | 'gear' | 'info' | 'drop' | 'close'
+export type IconName = 'home' | 'food' | 'weight' | 'activity' | 'more' | 'plus' | 'check' | 'chevL' | 'chevR' | 'chevD' | 'search' | 'camera' | 'flame' | 'link' | 'star' | 'bell' | 'edit' | 'trend' | 'walk' | 'gear' | 'info' | 'drop' | 'close' | 'chevU' | 'menu' | 'external' | 'warning' | 'copy' | 'trash' | 'mic' | 'download' | 'upload' | 'refresh'
 export type Option = string | { value: string; label: string }
 export type DataColor = 'blue' | 'orange' | 'violet' | 'teal' | 'green' | 'slate' | 'pink' | 'neutral'
 
 export interface IconProps { name: IconName; size?: number; label?: string }
-export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'size'> { variant?: 'quiet' | 'primary' | 'ghost' | 'danger' | 'delete'; size?: 'sm'; icon?: IconName; href?: string }
-export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> { icon: IconName; label: string; variant?: ButtonProps['variant'] }
-export interface ConfirmProps { question: string; action: string; onConfirm?: () => void; size?: 'sm'; defaultAsking?: boolean; children: Node }
+export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'size'> { variant?: 'quiet' | 'primary' | 'ghost' | 'danger' | 'delete'; size?: 'sm' | 'xs'; icon?: IconName; href?: string }
+export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> { icon: IconName; label: string; variant?: ButtonProps['variant']; size?: ButtonProps['size'] }
+export interface ConfirmProps { question: string; action: string; onConfirm?: () => void; size?: ButtonProps['size']; defaultAsking?: boolean; children: Node }
 export interface SegmentedProps { label: string; options: Option[]; value: string; onChange?: (value: string) => void }
 export interface ChipProps { on?: boolean; onChange?: (on: boolean) => void; children: Node }
-export interface FieldProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'prefix'> { label: string; hint?: string; error?: string; prefix?: Node; suffix?: Node; options?: Option[]; multiline?: boolean }
+export interface FieldProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'prefix'> { label: string; hint?: string; error?: string; prefix?: Node; suffix?: Node; options?: Option[]; multiline?: boolean; compact?: boolean }
 export interface CheckboxProps extends React.InputHTMLAttributes<HTMLInputElement> { children: Node }
+export interface SwitchProps extends React.InputHTMLAttributes<HTMLInputElement> { children: Node }
+export interface SheetProps { open?: boolean; onClose?: () => void; title: string; modal?: boolean; still?: boolean; children?: Node }
+export interface WellProps { className?: string; children?: Node }
+export interface DotProps { tone?: Tone; label?: string }
+export interface ProgressProps { label: string; value: number; max?: number; behind?: number; text?: string }
 export interface AppShellProps { name: string; logo?: Node; home?: string; nav: { label: string; href: string; icon?: IconName; count?: number; current?: boolean }[]; minHeight?: number; children: Node }
 export interface PageHeaderProps { title: string; actions?: Node; children?: Node }
 export interface PanelProps { title?: string; count?: number | string; actions?: Node; folds?: boolean; defaultOpen?: boolean; children?: Node }
@@ -66,3 +71,8 @@ export declare function Banner(props: BannerProps): React.ReactElement
 export declare function Note(props: NoteProps): React.ReactElement
 export declare function Dialog(props: DialogProps): React.ReactElement
 export declare function EmptyState(props: EmptyStateProps): React.ReactElement
+export declare function Switch(props: SwitchProps): React.ReactElement
+export declare function Sheet(props: SheetProps): React.ReactElement
+export declare function Well(props: WellProps): React.ReactElement
+export declare function Dot(props: DotProps): React.ReactElement
+export declare function Progress(props: ProgressProps): React.ReactElement

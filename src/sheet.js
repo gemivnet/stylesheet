@@ -16,13 +16,13 @@
   function Button(p) {
     var v = p.variant || 'quiet'
     var a = Object.assign({ type: p.href ? undefined : 'button' }, rest(p, ['variant', 'size', 'icon', 'className', 'children']))
-    a.className = cx('ss-btn', v !== 'quiet' && 'ss-btn-' + v, p.size === 'sm' && 'ss-btn-sm', p.className)
+    a.className = cx('ss-btn', v !== 'quiet' && 'ss-btn-' + v, p.size === 'sm' && 'ss-btn-sm', p.size === 'xs' && 'ss-btn-xs', p.className)
     return h(p.href ? 'a' : 'button', a, p.icon && h(Icon, { name: p.icon }), p.children)
   }
 
   function IconButton(p) {
-    var a = Object.assign({ type: 'button', 'aria-label': p.label, title: p.label }, rest(p, ['label', 'icon', 'variant', 'className']))
-    a.className = cx('ss-btn ss-btn-icon', p.variant && 'ss-btn-' + p.variant, p.className)
+    var a = Object.assign({ type: 'button', 'aria-label': p.label, title: p.label }, rest(p, ['label', 'icon', 'variant', 'size', 'className']))
+    a.className = cx('ss-btn ss-btn-icon', p.variant && 'ss-btn-' + p.variant, p.size && 'ss-btn-' + p.size, p.className)
     return h('button', a, h(Icon, { name: p.icon }))
   }
 
@@ -47,8 +47,8 @@
 
   function Field(p) {
     var id = R.useId(), control = p.options ? 'select' : p.multiline ? 'textarea' : 'input'
-    var a = rest(p, ['label', 'hint', 'error', 'prefix', 'suffix', 'options', 'multiline'])
-    a.id = id; a.className = 'ss-input'
+    var a = rest(p, ['label', 'hint', 'error', 'prefix', 'suffix', 'options', 'multiline', 'compact'])
+    a.id = id; a.className = cx('ss-input', p.compact && 'ss-input-sm')
     if (p.error) a['aria-invalid'] = true
     if (p.error || p.hint) a['aria-describedby'] = id + 'd'
     var el = h(control, a, p.options && p.options.map(opt).map(function (o) { return h('option', { key: o.value, value: o.value }, o.label) }))
@@ -59,6 +59,10 @@
 
   function Checkbox(p) {
     return h('label', { className: 'ss-check' }, h('input', Object.assign({ type: 'checkbox' }, rest(p, ['children']))), h('span', null, p.children))
+  }
+
+  function Switch(p) {
+    return h('label', { className: 'ss-switch' }, h('input', Object.assign({ type: 'checkbox', role: 'switch' }, rest(p, ['children']))), h('span', null, p.children))
   }
 
   function Panel(p) {
@@ -185,6 +189,32 @@
       h('h2', { id: id }, p.title), p.children, h('div', { className: 'ss-dialog-actions' }, p.actions))
   }
 
+  function Sheet(p) {
+    var ref = R.useRef(null), id = R.useId()
+    R.useEffect(function () {
+      var d = ref.current
+      if (p.still || !d) return
+      if (p.open && !d.open) { if (p.modal) d.showModal(); else d.show() }
+      if (!p.open && d.open) d.close()
+    }, [p.open, p.still, p.modal])
+    var close = function () { if (ref.current) ref.current.close() }
+    return h('dialog', { ref: ref, className: cx('ss-sheet', p.still && 'ss-sheet-still'), open: p.still ? true : undefined, 'aria-labelledby': id, onClose: p.onClose, onKeyDown: p.modal ? undefined : function (e) { if (e.key === 'Escape') close() } },
+      h('div', { className: 'ss-sheet-head' }, h('h2', { id: id }, p.title), h(IconButton, { icon: 'close', label: 'Close', variant: 'ghost', onClick: close })), p.children)
+  }
+
+  function Well(p) { return h('div', { className: cx('ss-well', p.className) }, p.children) }
+
+  function Dot(p) {
+    return h('span', { className: cx('ss-dot', p.tone && 'ss-' + p.tone), role: p.label ? 'img' : undefined, 'aria-label': p.label, 'aria-hidden': p.label ? undefined : true })
+  }
+
+  function Progress(p) {
+    var max = p.max || 100, now = Math.max(0, Math.min(max, p.value || 0))
+    var fill = function (v, c) { return h('div', { className: c, style: { width: Math.max(0, Math.min(100, v / max * 100)) + '%' } }) }
+    return h('div', { className: 'ss-progress', role: 'progressbar', 'aria-label': p.label, 'aria-valuemin': 0, 'aria-valuemax': max, 'aria-valuenow': now, 'aria-valuetext': p.text },
+      p.behind != null && fill(p.behind, 'ss-progress-behind'), fill(now))
+  }
+
   function EmptyState(p) {
     return h('div', { className: 'ss-empty' }, p.icon && h(Icon, { name: p.icon, size: 28 }), h('p', null, p.children), p.action)
   }
@@ -272,5 +302,5 @@
     }))
   }
 
-  window.Stylesheet = { Icon: Icon, Button: Button, IconButton: IconButton, Confirm: Confirm, Segmented: Segmented, Chip: Chip, Field: Field, Checkbox: Checkbox, AppShell: AppShell, PageHeader: PageHeader, Panel: Panel, Tabs: Tabs, DataTable: DataTable, RowList: RowList, KeyValue: KeyValue, Stat: Stat, Meter: Meter, Choice: Choice, Key: Key, ActionBar: ActionBar, SplitBar: SplitBar, Ring: Ring, BarChart: BarChart, LineChart: LineChart, Tag: Tag, Banner: Banner, Note: Note, Dialog: Dialog, EmptyState: EmptyState, ThreeStyles: ThreeStyles, iconNames: Object.keys(ICONS) }
+  window.Stylesheet = { Icon: Icon, Button: Button, IconButton: IconButton, Confirm: Confirm, Segmented: Segmented, Chip: Chip, Field: Field, Checkbox: Checkbox, AppShell: AppShell, PageHeader: PageHeader, Panel: Panel, Tabs: Tabs, DataTable: DataTable, RowList: RowList, KeyValue: KeyValue, Stat: Stat, Meter: Meter, Choice: Choice, Key: Key, ActionBar: ActionBar, SplitBar: SplitBar, Ring: Ring, BarChart: BarChart, LineChart: LineChart, Tag: Tag, Banner: Banner, Note: Note, Dialog: Dialog, EmptyState: EmptyState, Switch: Switch, Sheet: Sheet, Well: Well, Dot: Dot, Progress: Progress, ThreeStyles: ThreeStyles, iconNames: Object.keys(ICONS) }
 })()

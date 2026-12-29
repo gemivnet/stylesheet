@@ -2,7 +2,7 @@
 
 A button that is only an icon, for previous, next, close and settings.
 
-**You provide:** `icon`, `label` (required: it is the tooltip and what a screen reader says), `variant`.
+**You provide:** `icon`, `label` (required: it is the tooltip and what a screen reader says), `variant`, `size` (`sm` or `xs`).
 
 If the icon needs explaining, use Button with words.
 

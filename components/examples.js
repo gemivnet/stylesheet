@@ -101,3 +101,18 @@ return h(S.Dialog, { still: true, title: 'Delete the antenna?', actions: h(React
 // EmptyState
 return h(S.Panel, null, h(S.EmptyState, { icon: 'search', action: h(S.Button, null, 'Clear the filter') }, 'Nothing matched that filter.'))
 // end
+// Switch
+return h('div', { className: 'ss-stack' }, h(S.Switch, { defaultChecked: true }, 'Email me when a backup fails'), h(S.Switch, null, 'Show archived trips'), h(S.Switch, { disabled: true }, 'Sync photos (connect a phone first)'))
+// end
+// Progress
+return h('div', { className: 'ss-stack' }, h('div', null, h('div', { className: 'ss-label' }, 'Importing, 120 of 300'), h(S.Progress, { label: 'Importing', value: 120, max: 300 })), h('div', null, h('div', { className: 'ss-label' }, '34 confirmed, 61 worked, of 100'), h(S.Progress, { label: 'Confirmed', value: 34, behind: 61 })))
+// end
+// Dot
+return h('div', { className: 'ss-row', style: { gap: 16 } }, [['good', 'Connected'], ['warn', 'Slow'], ['bad', 'Not answering'], [null, 'Off']].map(function (d) { return h('span', { key: d[1], className: 'ss-row', style: { gap: 6 } }, h(S.Dot, { tone: d[0] }), d[1]) }))
+// end
+// Well
+return h(S.Panel, { title: 'Import' }, h(S.Well, null, '3 rows had no date and were left out.'))
+// end
+// Sheet
+return h(S.Sheet, { still: true, title: 'Lake weekend' }, h(S.RowList, { rows: [{ label: 'Arrive', value: 'Friday' }, { label: 'Leave', value: 'Sunday' }] }))
+// end

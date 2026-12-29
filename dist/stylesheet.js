@@ -3,7 +3,7 @@
 (function () {
   'use strict'
   var R = window.React, h = R.createElement
-  var ICONS = {"home":"M3 10.5 12 3l9 7.5M5.5 9v11h13V9","food":"M6 3v8a2 2 0 0 0 2 2v8M6 3v5M9 3v5M17.5 3c-1.5 0-2.5 2-2.5 5s1 4 2.5 4v9","weight":"M5 9h14l1.5 11H3.5L5 9Zm4-1a3 3 0 0 1 6 0","activity":"M3 12h4l2.5-7 5 14 2.5-7H21","more":"M5 12h.01M12 12h.01M19 12h.01","plus":"M12 5v14M5 12h14","check":"M5 12.5 10 17l9-10","chevL":"M14 6l-6 6 6 6","chevR":"M10 6l6 6-6 6","chevD":"M6 10l6 6 6-6","search":"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM20 20l-4-4","camera":"M4 8h3l1.5-2h7L17 8h3v11H4Zm8 3a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z","flame":"M12 3c1 3-2 4-2 7a2 2 0 0 0 4 0c0-.7-.2-1.3-.5-1.8C16 10 17 12 17 14.5a5 5 0 0 1-10 0C7 10 11 8 12 3Z","link":"M9 14a4 4 0 0 0 5.5.3l2.7-2.7a4 4 0 0 0-5.6-5.6L10 7.5M15 10a4 4 0 0 0-5.5-.3L6.8 12.4a4 4 0 0 0 5.6 5.6L14 16.5","star":"M12 4l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5L7.5 17.6l1-5L4.8 9.2l5-.6Z","bell":"M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6M10 20a2 2 0 0 0 4 0","edit":"M5 19h3l9-9-3-3-9 9v3ZM14 7l3 3","trend":"M3 17l5-5 4 3 7-8M21 4h-4M21 4v4","walk":"M13 4a1.6 1.6 0 1 0 0-.1ZM11 9l3 2 1 4M8 21l3-6-2-5-3 3M15 13l3 2","gear":"M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM12 3l1 2.5 2.6-.8.6 2.7 2.6 1-1 2.6 1 2.6-2.6 1-.6 2.7-2.6-.8L12 21l-1-2.5-2.6.8-.6-2.7-2.6-1 1-2.6-1-2.6 2.6-1 .6-2.7 2.6.8L12 3Z","info":"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v5M12 7.5h.01","drop":"M12 3c3.5 4.5 6 7.6 6 10.5a6 6 0 0 1-12 0C6 10.6 8.5 7.5 12 3Z","close":"M6 6l12 12M18 6 6 18"}
+  var ICONS = {"home":"M3 10.5 12 3l9 7.5M5.5 9v11h13V9","food":"M6 3v8a2 2 0 0 0 2 2v8M6 3v5M9 3v5M17.5 3c-1.5 0-2.5 2-2.5 5s1 4 2.5 4v9","weight":"M5 9h14l1.5 11H3.5L5 9Zm4-1a3 3 0 0 1 6 0","activity":"M3 12h4l2.5-7 5 14 2.5-7H21","more":"M5 12h.01M12 12h.01M19 12h.01","plus":"M12 5v14M5 12h14","check":"M5 12.5 10 17l9-10","chevL":"M14 6l-6 6 6 6","chevR":"M10 6l6 6-6 6","chevD":"M6 10l6 6 6-6","search":"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM20 20l-4-4","camera":"M4 8h3l1.5-2h7L17 8h3v11H4Zm8 3a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z","flame":"M12 3c1 3-2 4-2 7a2 2 0 0 0 4 0c0-.7-.2-1.3-.5-1.8C16 10 17 12 17 14.5a5 5 0 0 1-10 0C7 10 11 8 12 3Z","link":"M9 14a4 4 0 0 0 5.5.3l2.7-2.7a4 4 0 0 0-5.6-5.6L10 7.5M15 10a4 4 0 0 0-5.5-.3L6.8 12.4a4 4 0 0 0 5.6 5.6L14 16.5","star":"M12 4l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5L7.5 17.6l1-5L4.8 9.2l5-.6Z","bell":"M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6M10 20a2 2 0 0 0 4 0","edit":"M5 19h3l9-9-3-3-9 9v3ZM14 7l3 3","trend":"M3 17l5-5 4 3 7-8M21 4h-4M21 4v4","walk":"M13 4a1.6 1.6 0 1 0 0-.1ZM11 9l3 2 1 4M8 21l3-6-2-5-3 3M15 13l3 2","gear":"M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM12 3l1 2.5 2.6-.8.6 2.7 2.6 1-1 2.6 1 2.6-2.6 1-.6 2.7-2.6-.8L12 21l-1-2.5-2.6.8-.6-2.7-2.6-1 1-2.6-1-2.6 2.6-1 .6-2.7 2.6.8L12 3Z","info":"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v5M12 7.5h.01","drop":"M12 3c3.5 4.5 6 7.6 6 10.5a6 6 0 0 1-12 0C6 10.6 8.5 7.5 12 3Z","close":"M6 6l12 12M18 6 6 18","chevU":"M6 14l6-6 6 6","menu":"M4 6h16M4 12h16M4 18h16","external":"M14 4h6v6M20 4l-9 9M18 14v6H4V6h6","warning":"M12 4l9 16H3ZM12 10v4M12 17h.01","copy":"M9 9h11v11H9ZM5 15H4V4h11v1","trash":"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5","mic":"M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0M12 18v3M9 21h6","download":"M12 4v11M7 10l5 5 5-5M5 20h14","upload":"M12 15V4M7 9l5-5 5 5M5 20h14","refresh":"M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"}
   var cx = function () { return Array.prototype.filter.call(arguments, Boolean).join(' ') }
   var rest = function (p, own) { var o = {}; for (var k in p) if (own.indexOf(k) < 0) o[k] = p[k]; return o }
   var TONE_ICON = { good: 'check', warn: 'bell', bad: 'close', info: 'info' }
@@ -16,13 +16,13 @@
   function Button(p) {
     var v = p.variant || 'quiet'
     var a = Object.assign({ type: p.href ? undefined : 'button' }, rest(p, ['variant', 'size', 'icon', 'className', 'children']))
-    a.className = cx('ss-btn', v !== 'quiet' && 'ss-btn-' + v, p.size === 'sm' && 'ss-btn-sm', p.className)
+    a.className = cx('ss-btn', v !== 'quiet' && 'ss-btn-' + v, p.size === 'sm' && 'ss-btn-sm', p.size === 'xs' && 'ss-btn-xs', p.className)
     return h(p.href ? 'a' : 'button', a, p.icon && h(Icon, { name: p.icon }), p.children)
   }
 
   function IconButton(p) {
-    var a = Object.assign({ type: 'button', 'aria-label': p.label, title: p.label }, rest(p, ['label', 'icon', 'variant', 'className']))
-    a.className = cx('ss-btn ss-btn-icon', p.variant && 'ss-btn-' + p.variant, p.className)
+    var a = Object.assign({ type: 'button', 'aria-label': p.label, title: p.label }, rest(p, ['label', 'icon', 'variant', 'size', 'className']))
+    a.className = cx('ss-btn ss-btn-icon', p.variant && 'ss-btn-' + p.variant, p.size && 'ss-btn-' + p.size, p.className)
     return h('button', a, h(Icon, { name: p.icon }))
   }
 
@@ -47,8 +47,8 @@
 
   function Field(p) {
     var id = R.useId(), control = p.options ? 'select' : p.multiline ? 'textarea' : 'input'
-    var a = rest(p, ['label', 'hint', 'error', 'prefix', 'suffix', 'options', 'multiline'])
-    a.id = id; a.className = 'ss-input'
+    var a = rest(p, ['label', 'hint', 'error', 'prefix', 'suffix', 'options', 'multiline', 'compact'])
+    a.id = id; a.className = cx('ss-input', p.compact && 'ss-input-sm')
     if (p.error) a['aria-invalid'] = true
     if (p.error || p.hint) a['aria-describedby'] = id + 'd'
     var el = h(control, a, p.options && p.options.map(opt).map(function (o) { return h('option', { key: o.value, value: o.value }, o.label) }))
@@ -59,6 +59,10 @@
 
   function Checkbox(p) {
     return h('label', { className: 'ss-check' }, h('input', Object.assign({ type: 'checkbox' }, rest(p, ['children']))), h('span', null, p.children))
+  }
+
+  function Switch(p) {
+    return h('label', { className: 'ss-switch' }, h('input', Object.assign({ type: 'checkbox', role: 'switch' }, rest(p, ['children']))), h('span', null, p.children))
   }
 
   function Panel(p) {
@@ -185,6 +189,32 @@
       h('h2', { id: id }, p.title), p.children, h('div', { className: 'ss-dialog-actions' }, p.actions))
   }
 
+  function Sheet(p) {
+    var ref = R.useRef(null), id = R.useId()
+    R.useEffect(function () {
+      var d = ref.current
+      if (p.still || !d) return
+      if (p.open && !d.open) { if (p.modal) d.showModal(); else d.show() }
+      if (!p.open && d.open) d.close()
+    }, [p.open, p.still, p.modal])
+    var close = function () { if (ref.current) ref.current.close() }
+    return h('dialog', { ref: ref, className: cx('ss-sheet', p.still && 'ss-sheet-still'), open: p.still ? true : undefined, 'aria-labelledby': id, onClose: p.onClose, onKeyDown: p.modal ? undefined : function (e) { if (e.key === 'Escape') close() } },
+      h('div', { className: 'ss-sheet-head' }, h('h2', { id: id }, p.title), h(IconButton, { icon: 'close', label: 'Close', variant: 'ghost', onClick: close })), p.children)
+  }
+
+  function Well(p) { return h('div', { className: cx('ss-well', p.className) }, p.children) }
+
+  function Dot(p) {
+    return h('span', { className: cx('ss-dot', p.tone && 'ss-' + p.tone), role: p.label ? 'img' : undefined, 'aria-label': p.label, 'aria-hidden': p.label ? undefined : true })
+  }
+
+  function Progress(p) {
+    var max = p.max || 100, now = Math.max(0, Math.min(max, p.value || 0))
+    var fill = function (v, c) { return h('div', { className: c, style: { width: Math.max(0, Math.min(100, v / max * 100)) + '%' } }) }
+    return h('div', { className: 'ss-progress', role: 'progressbar', 'aria-label': p.label, 'aria-valuemin': 0, 'aria-valuemax': max, 'aria-valuenow': now, 'aria-valuetext': p.text },
+      p.behind != null && fill(p.behind, 'ss-progress-behind'), fill(now))
+  }
+
   function EmptyState(p) {
     return h('div', { className: 'ss-empty' }, p.icon && h(Icon, { name: p.icon, size: 28 }), h('p', null, p.children), p.action)
   }
@@ -272,5 +302,5 @@
     }))
   }
 
-  window.Stylesheet = { Icon: Icon, Button: Button, IconButton: IconButton, Confirm: Confirm, Segmented: Segmented, Chip: Chip, Field: Field, Checkbox: Checkbox, AppShell: AppShell, PageHeader: PageHeader, Panel: Panel, Tabs: Tabs, DataTable: DataTable, RowList: RowList, KeyValue: KeyValue, Stat: Stat, Meter: Meter, Choice: Choice, Key: Key, ActionBar: ActionBar, SplitBar: SplitBar, Ring: Ring, BarChart: BarChart, LineChart: LineChart, Tag: Tag, Banner: Banner, Note: Note, Dialog: Dialog, EmptyState: EmptyState, ThreeStyles: ThreeStyles, iconNames: Object.keys(ICONS) }
+  window.Stylesheet = { Icon: Icon, Button: Button, IconButton: IconButton, Confirm: Confirm, Segmented: Segmented, Chip: Chip, Field: Field, Checkbox: Checkbox, AppShell: AppShell, PageHeader: PageHeader, Panel: Panel, Tabs: Tabs, DataTable: DataTable, RowList: RowList, KeyValue: KeyValue, Stat: Stat, Meter: Meter, Choice: Choice, Key: Key, ActionBar: ActionBar, SplitBar: SplitBar, Ring: Ring, BarChart: BarChart, LineChart: LineChart, Tag: Tag, Banner: Banner, Note: Note, Dialog: Dialog, EmptyState: EmptyState, Switch: Switch, Sheet: Sheet, Well: Well, Dot: Dot, Progress: Progress, ThreeStyles: ThreeStyles, iconNames: Object.keys(ICONS) }
 })()
