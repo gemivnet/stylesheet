@@ -19,7 +19,7 @@ for (const t of themes) {
   for (const a of ['', ...accents.map((x) => `-${x}`)]) {
     on(`on-accent${a}`, [`accent${a}`]); on(`accent-ink${a}`, ['page', 'surface', 'sunken'])
     need(v(`accent-ink${a}`), mix(v(`accent-ink${a}`), v('surface'), 0.12), 4.5, `accent-ink${a} on its soft`)
-    const ground = mix(v(`accent-ink${a}`), v('page'), 0.04) // the tinted page
+    const ground = mix(v(`accent-ink${a}`), v('page'), 0.025) // the tinted page
     for (const n of ['ink', 'ink-2', 'muted', `accent-ink${a}`, 'good-ink', 'warn-ink', 'bad-ink', 'info-ink']) need(v(n), ground, 4.5, `${n} on the ${a || '-blue'} page`)
     need(v('line-strong'), ground, 3, `line-strong on the ${a || '-blue'} page`)
     if (a) { on(`on-hero${a}`, [`hero${a}`]); need(mix(v(`on-hero${a}`), v(`hero${a}`), 0.84), v(`hero${a}`), 4.5, `hero note${a}`) }

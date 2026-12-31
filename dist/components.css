@@ -17,7 +17,7 @@
 [data-theme="dark"] { color-scheme: dark; }
 
 /* accents:start (written by scripts/build.mjs) */
-:root, [data-theme], [data-accent] { --hero: var(--hero-blue); --on-hero: var(--on-hero-blue); --accent-soft: color-mix(in srgb, var(--accent-ink) 12%, var(--surface)); --ground: color-mix(in srgb, var(--accent-ink) 4%, var(--page)); --hero-soft: color-mix(in srgb, var(--on-hero) 84%, var(--hero)); --raised: var(--surface); }
+:root, [data-theme], [data-accent] { --hero: var(--hero-blue); --on-hero: var(--on-hero-blue); --accent-soft: color-mix(in srgb, var(--accent-ink) 12%, var(--surface)); --ground: color-mix(in srgb, var(--accent-ink) 2.5%, var(--page)); --hero-soft: color-mix(in srgb, var(--on-hero) 84%, var(--hero)); --raised: var(--surface); }
 [data-accent="pine"] { --accent: var(--accent-pine); --on-accent: var(--on-accent-pine); --accent-ink: var(--accent-ink-pine); --hero: var(--hero-pine); --on-hero: var(--on-hero-pine); }
 [data-accent="blue"] { --accent: var(--accent-blue); --on-accent: var(--on-accent-blue); --accent-ink: var(--accent-ink-blue); --hero: var(--hero-blue); --on-hero: var(--on-hero-blue); }
 [data-accent="terracotta"] { --accent: var(--accent-terracotta); --on-accent: var(--on-accent-terracotta); --accent-ink: var(--accent-ink-terracotta); --hero: var(--hero-terracotta); --on-hero: var(--on-hero-terracotta); }
@@ -29,6 +29,8 @@
 [data-accent="gold"] { --accent: var(--accent-gold); --on-accent: var(--on-accent-gold); --accent-ink: var(--accent-ink-gold); --hero: var(--hero-gold); --on-hero: var(--on-hero-gold); }
 [data-accent="coral"] { --accent: var(--accent-coral); --on-accent: var(--on-accent-coral); --accent-ink: var(--accent-ink-coral); --hero: var(--hero-coral); --on-hero: var(--on-hero-coral); }
 [data-accent="poppy"] { --accent: var(--accent-poppy); --on-accent: var(--on-accent-poppy); --accent-ink: var(--accent-ink-poppy); --hero: var(--hero-poppy); --on-hero: var(--on-hero-poppy); }
+[data-accent="plum"] { --accent: var(--accent-plum); --on-accent: var(--on-accent-plum); --accent-ink: var(--accent-ink-plum); --hero: var(--hero-plum); --on-hero: var(--on-hero-plum); }
+[data-accent="teal"] { --accent: var(--accent-teal); --on-accent: var(--on-accent-teal); --accent-ink: var(--accent-ink-teal); --hero: var(--hero-teal); --on-hero: var(--on-hero-teal); }
 [data-theme="dark"] { --raised: color-mix(in srgb, var(--ink) 9%, var(--surface)); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme]) { --raised: color-mix(in srgb, var(--ink) 9%, var(--surface)); } }
 /* accents:end */

@@ -3,18 +3,18 @@
 The source is the public repository [gemivnet/stylesheet](https://github.com/gemivnet/stylesheet). Change it there, not on this page: a rebuild replaces this page's files.
 
 ```
-npm install https://github.com/gemivnet/stylesheet/archive/refs/tags/v1.2.0.tar.gz
+npm install https://github.com/gemivnet/stylesheet/archive/refs/tags/v2.0.0.tar.gz
 ```
 
 ## Any web app
 
-Import `stylesheet/stylesheet.css` once and set the two attributes:
+Import `stylesheet/stylesheet.css` once and set the accent. Coming from 1.x: [upgrading.md](upgrading.md).
 
 ```html
-<html data-theme="paper" data-accent="pine">
+<html data-accent="pine">
 ```
 
-In the installed CSS, `paper`, `crisp` and `soft` follow the device's light or dark setting. Add `-light` or `-dark` to fix one, for example from a settings switch.
+The page follows the device's light or dark setting. Set `data-theme` to `light` or `dark` to fix one, for example from a settings switch. Add `data-density="compact"` or `"touch"` if the app needs it.
 
 ## React
 
@@ -25,23 +25,34 @@ import { Button, Panel } from 'stylesheet/react'
 
 React 18 or newer.
 
-## Svelte, or HTML from a server
+## Svelte
 
-Use the classes. Each component's guide shows its markup. A page with no build step can copy `dist/stylesheet.css` from the repository and link it.
+```svelte
+<script>
+  import 'stylesheet/stylesheet.css'
+  import { Button, Panel } from 'stylesheet/svelte'
+</script>
+```
+
+Svelte 5. Same names and props as React; anything that takes a node takes a string or a snippet.
+
+## HTML from a server
+
+Use the classes; [gallery.html](gallery.html) shows the markup of every part. A page with no build step can copy `dist/stylesheet.css` from the repository and link it.
 
 ## React Native
 
-Read `stylesheet/tokens.json`. Every color has a value for all six themes, so a theme table is one line:
+Read `stylesheet/tokens.json`. Every color has a value for `light` and `dark`, so a theme table is one line:
 
 ```js
 const colors = (theme) => Object.fromEntries(tokens.color.tokens.map((t) => [t.name, t.value[theme]]))
 ```
 
-Follow Soft: 44px controls, pill buttons, 20px cards.
+Follow `touch`: 48px controls with 8px corners, cards with 10px corners.
 
 ## Python desktop apps
 
-Read the same `tokens.json` and set the values on the `ttk` styles. Use the `crisp-light` theme, whose corners matter least when the toolkit draws square ones.
+Read the same `tokens.json` and set the values on the `ttk` styles. Use the `light` or `dark` values.
 
 ## Moving an app over
 
