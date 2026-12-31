@@ -11,13 +11,13 @@ const css = [
   `/* Stylesheet ${JSON.parse(read('package.json')).version}: generated from tokens.json by scripts/build.mjs. Do not edit. */\n`, shared,
   '/* No data-theme follows the device; "light" or "dark" fixes it. */\n',
   line('light', ':root, [data-theme="light"]'),
-  '@media (prefers-color-scheme: dark) {\n', line('dark', ':root:not([data-theme])', '  '), '}\n',
+  '@media (prefers-color-scheme: dark) {\n', line('dark', ':root:where(:not([data-theme]))', '  '), '}\n',
   line('dark', '[data-theme="dark"]'), type,
 ].join('')
 
 // Mixed colors are declared where the accent is, so they follow both. check.mjs tests the same mixes.
 const mixes = '--accent-soft: color-mix(in srgb, var(--accent-ink) 12%, var(--surface)); --ground: color-mix(in srgb, var(--accent-ink) 2.5%, var(--page)); --hero-soft: color-mix(in srgb, var(--on-hero) 84%, var(--hero)); --raised: var(--surface);'
-const accentCss = `:root, [data-theme], [data-accent] { --hero: var(--hero-blue); --on-hero: var(--on-hero-blue); ${mixes} }\n` + accents.map((a) => `[data-accent="${a}"] { --accent: var(--accent-${a}); --on-accent: var(--on-accent-${a}); --accent-ink: var(--accent-ink-${a}); --hero: var(--hero-${a}); --on-hero: var(--on-hero-${a}); }\n`).join('') + `[data-theme="dark"] { --raised: color-mix(in srgb, var(--ink) 9%, var(--surface)); }\n@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --raised: color-mix(in srgb, var(--ink) 9%, var(--surface)); } }\n`
+const accentCss = `:root, [data-theme], [data-accent] { --hero: var(--hero-blue); --on-hero: var(--on-hero-blue); ${mixes} }\n` + accents.map((a) => `[data-accent="${a}"] { --accent: var(--accent-${a}); --on-accent: var(--on-accent-${a}); --accent-ink: var(--accent-ink-${a}); --hero: var(--hero-${a}); --on-hero: var(--on-hero-${a}); }\n`).join('') + `[data-theme="dark"] { --raised: color-mix(in srgb, var(--ink) 9%, var(--surface)); }\n@media (prefers-color-scheme: dark) { :root:where(:not([data-theme])) { --raised: color-mix(in srgb, var(--ink) 9%, var(--surface)); } }\n`
 const sheet = read('src/sheet.css').replace(/(\/\* accents:start[^\n]*\n)[\s\S]*?(\/\* accents:end \*\/)/, `$1${accentCss}$2`)
 const icons = JSON.parse(read('icons/icons.json'))
 const shape = read('src/chart.mjs').replace(/export .*\n$/, '')

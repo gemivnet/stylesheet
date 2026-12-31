@@ -1,5 +1,5 @@
 // Contrast: text 4.5:1, control borders and chart marks 3:1, in every theme and accent. Exits 1 on any miss.
-import { tokens, themes, accents } from './lib.mjs'
+import { tokens, themes, accents, read } from './lib.mjs'
 const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
 const lum = (c) => c.map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((s, v, i) => s + v * [0.2126, 0.7152, 0.0722][i], 0)
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)]; return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05) }
@@ -27,3 +27,6 @@ for (const t of themes) {
 }
 console.log(`${pairs} pairs checked, ${misses.length} below the floor`)
 if (misses.length) { console.error(misses.join('\n')); process.exit(1) }
+
+// The device's dark mode must not outrank an app's accent: that rule may weigh no more than [data-accent].
+if (/:root:not\(/.test(read('dist/stylesheet.css'))) { console.log('FAIL :root:not(...) outranks [data-accent]; use :root:where(:not(...))'); process.exitCode = 1 }

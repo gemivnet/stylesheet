@@ -32,7 +32,7 @@
 [data-accent="plum"] { --accent: var(--accent-plum); --on-accent: var(--on-accent-plum); --accent-ink: var(--accent-ink-plum); --hero: var(--hero-plum); --on-hero: var(--on-hero-plum); }
 [data-accent="teal"] { --accent: var(--accent-teal); --on-accent: var(--on-accent-teal); --accent-ink: var(--accent-ink-teal); --hero: var(--hero-teal); --on-hero: var(--on-hero-teal); }
 [data-theme="dark"] { --raised: color-mix(in srgb, var(--ink) 9%, var(--surface)); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --raised: color-mix(in srgb, var(--ink) 9%, var(--surface)); } }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme])) { --raised: color-mix(in srgb, var(--ink) 9%, var(--surface)); } }
 /* accents:end */
 
 *, *::before, *::after { box-sizing: border-box; }
