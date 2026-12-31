@@ -49,7 +49,7 @@ async function run(kind, code) {
     await key('Enter'); await rest(); is('picks, and selects the text', [await text('person'), await who.evaluate((el) => el.selectionEnd - el.selectionStart === el.value.length)], ['p30', true])
     await page.click('#err'); await page.waitForTimeout(250); is('a note shows over an open dialog', await seen(page.locator('.ss-note')))
     await btn('Close').last().click(); await rest(); is('and can be pressed', await page.locator('.ss-note').count(), 0)
-    await page.click('#err'); await rest(); await d.click({ position: { x: 6, y: 6 } }); is('a press on the padding keeps it', await isOpen()); await page.mouse.click(4, 400); await page.waitForTimeout(300); is('a press outside closes it', await isOpen(), false)
+    await page.click('#err'); await rest(); await d.click({ position: { x: 6, y: 6 } }); is('a press on the padding keeps it', await isOpen()); await page.mouse.click(4, 400); await page.waitForTimeout(300); is('a press outside closes it and gives focus back', [await isOpen(), await focus()], [false, 'opendlg'])
     is('the note goes back to the page', await page.locator('.ss-note').evaluate((n) => !n.closest('dialog') && !!n.closest('.ss-notes').matches(':popover-open')))
     await btn('Close').last().click()
     await page.click('#opendlg'); await page.click('#unmount'); await rest(); is('a dialog taken away gives focus back', await focus(), 'opendlg')
@@ -73,6 +73,7 @@ async function run(kind, code) {
   await step('menu bar', async () => {
     for (const width of [830, 900, 1000]) { await page.setViewportSize({ width, height: 700 }); is(`seven links clear the button at ${width}`, await page.evaluate(() => document.querySelector('.ss-bar-links').getBoundingClientRect().right <= document.getElementById('barbtn').getBoundingClientRect().left) && !(await sideways())) }
     await page.getByRole('navigation', { name: 'Main' }).first().getByRole('link', { name: 'Section Two' }).click(); is('onSelect instead of following the link', [await text('nav'), page.url().includes('#')], ['Section Two', false])
+    await page.click('.ss-brand'); is('the name too', await text('nav'), 'Test app')
   })
   await step('phone', async () => {
     await page.setViewportSize({ width: 390, height: 700 }); is('no sideways scroll', await sideways(), false)

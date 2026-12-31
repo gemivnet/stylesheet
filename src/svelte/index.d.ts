@@ -5,7 +5,7 @@ import type { HTMLButtonAttributes, HTMLInputAttributes } from 'svelte/elements'
 /** What is a React node in the React half. */
 type Node = Snippet | string | number | null | undefined
 export type Tone = 'good' | 'info' | 'warn' | 'bad'
-export type IconName = 'home' | 'food' | 'weight' | 'activity' | 'more' | 'plus' | 'check' | 'chevL' | 'chevR' | 'chevD' | 'search' | 'camera' | 'flame' | 'link' | 'star' | 'bell' | 'edit' | 'trend' | 'walk' | 'gear' | 'info' | 'drop' | 'close' | 'chevU' | 'menu' | 'external' | 'warning' | 'copy' | 'trash' | 'mic' | 'download' | 'upload' | 'refresh'
+export type IconName = 'home' | 'food' | 'weight' | 'activity' | 'more' | 'plus' | 'check' | 'chevL' | 'chevR' | 'chevD' | 'search' | 'camera' | 'flame' | 'link' | 'star' | 'bell' | 'edit' | 'trend' | 'walk' | 'gear' | 'info' | 'drop' | 'close' | 'chevU' | 'menu' | 'external' | 'warning' | 'copy' | 'trash' | 'mic' | 'download' | 'upload' | 'refresh' | 'book' | 'speaker' | 'heart'
 export type Option = string | { value: string; label: string }
 export type DataColor = 'blue' | 'orange' | 'violet' | 'teal' | 'green' | 'slate' | 'pink' | 'neutral'
 type Variant = 'quiet' | 'primary' | 'ghost' | 'danger' | 'delete'

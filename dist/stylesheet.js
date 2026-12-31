@@ -3,7 +3,7 @@
 (function () {
   'use strict'
   var R = window.React, h = R.createElement
-  var ICONS = {"home":"M3 10.5 12 3l9 7.5M5.5 9v11h13V9","food":"M6 3v8a2 2 0 0 0 2 2v8M6 3v5M9 3v5M17.5 3c-1.5 0-2.5 2-2.5 5s1 4 2.5 4v9","weight":"M5 9h14l1.5 11H3.5L5 9Zm4-1a3 3 0 0 1 6 0","activity":"M3 12h4l2.5-7 5 14 2.5-7H21","more":"M5 12h.01M12 12h.01M19 12h.01","plus":"M12 5v14M5 12h14","check":"M5 12.5 10 17l9-10","chevL":"M14 6l-6 6 6 6","chevR":"M10 6l6 6-6 6","chevD":"M6 10l6 6 6-6","search":"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM20 20l-4-4","camera":"M4 8h3l1.5-2h7L17 8h3v11H4Zm8 3a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z","flame":"M12 3c1 3-2 4-2 7a2 2 0 0 0 4 0c0-.7-.2-1.3-.5-1.8C16 10 17 12 17 14.5a5 5 0 0 1-10 0C7 10 11 8 12 3Z","link":"M9 14a4 4 0 0 0 5.5.3l2.7-2.7a4 4 0 0 0-5.6-5.6L10 7.5M15 10a4 4 0 0 0-5.5-.3L6.8 12.4a4 4 0 0 0 5.6 5.6L14 16.5","star":"M12 4l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5L7.5 17.6l1-5L4.8 9.2l5-.6Z","bell":"M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6M10 20a2 2 0 0 0 4 0","edit":"M5 19h3l9-9-3-3-9 9v3ZM14 7l3 3","trend":"M3 17l5-5 4 3 7-8M21 4h-4M21 4v4","walk":"M13 4a1.6 1.6 0 1 0 0-.1ZM11 9l3 2 1 4M8 21l3-6-2-5-3 3M15 13l3 2","gear":"M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM12 3l1 2.5 2.6-.8.6 2.7 2.6 1-1 2.6 1 2.6-2.6 1-.6 2.7-2.6-.8L12 21l-1-2.5-2.6.8-.6-2.7-2.6-1 1-2.6-1-2.6 2.6-1 .6-2.7 2.6.8L12 3Z","info":"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v5M12 7.5h.01","drop":"M12 3c3.5 4.5 6 7.6 6 10.5a6 6 0 0 1-12 0C6 10.6 8.5 7.5 12 3Z","close":"M6 6l12 12M18 6 6 18","chevU":"M6 14l6-6 6 6","menu":"M4 6h16M4 12h16M4 18h16","external":"M14 4h6v6M20 4l-9 9M18 14v6H4V6h6","warning":"M12 4l9 16H3ZM12 10v4M12 17h.01","copy":"M9 9h11v11H9ZM5 15H4V4h11v1","trash":"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5","mic":"M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0M12 18v3M9 21h6","download":"M12 4v11M7 10l5 5 5-5M5 20h14","upload":"M12 15V4M7 9l5-5 5 5M5 20h14","refresh":"M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"}
+  var ICONS = {"home":"M3 10.5 12 3l9 7.5M5.5 9v11h13V9","food":"M6 3v8a2 2 0 0 0 2 2v8M6 3v5M9 3v5M17.5 3c-1.5 0-2.5 2-2.5 5s1 4 2.5 4v9","weight":"M5 9h14l1.5 11H3.5L5 9Zm4-1a3 3 0 0 1 6 0","activity":"M3 12h4l2.5-7 5 14 2.5-7H21","more":"M5 12h.01M12 12h.01M19 12h.01","plus":"M12 5v14M5 12h14","check":"M5 12.5 10 17l9-10","chevL":"M14 6l-6 6 6 6","chevR":"M10 6l6 6-6 6","chevD":"M6 10l6 6 6-6","search":"M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14ZM20 20l-4-4","camera":"M4 8h3l1.5-2h7L17 8h3v11H4Zm8 3a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z","flame":"M12 3c1 3-2 4-2 7a2 2 0 0 0 4 0c0-.7-.2-1.3-.5-1.8C16 10 17 12 17 14.5a5 5 0 0 1-10 0C7 10 11 8 12 3Z","link":"M9 14a4 4 0 0 0 5.5.3l2.7-2.7a4 4 0 0 0-5.6-5.6L10 7.5M15 10a4 4 0 0 0-5.5-.3L6.8 12.4a4 4 0 0 0 5.6 5.6L14 16.5","star":"M12 4l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5L7.5 17.6l1-5L4.8 9.2l5-.6Z","bell":"M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6M10 20a2 2 0 0 0 4 0","edit":"M5 19h3l9-9-3-3-9 9v3ZM14 7l3 3","trend":"M3 17l5-5 4 3 7-8M21 4h-4M21 4v4","walk":"M13 4a1.6 1.6 0 1 0 0-.1ZM11 9l3 2 1 4M8 21l3-6-2-5-3 3M15 13l3 2","gear":"M12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5ZM12 3l1 2.5 2.6-.8.6 2.7 2.6 1-1 2.6 1 2.6-2.6 1-.6 2.7-2.6-.8L12 21l-1-2.5-2.6.8-.6-2.7-2.6-1 1-2.6-1-2.6 2.6-1 .6-2.7 2.6.8L12 3Z","info":"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18ZM12 11v5M12 7.5h.01","drop":"M12 3c3.5 4.5 6 7.6 6 10.5a6 6 0 0 1-12 0C6 10.6 8.5 7.5 12 3Z","close":"M6 6l12 12M18 6 6 18","chevU":"M6 14l6-6 6 6","menu":"M4 6h16M4 12h16M4 18h16","external":"M14 4h6v6M20 4l-9 9M18 14v6H4V6h6","warning":"M12 4l9 16H3ZM12 10v4M12 17h.01","copy":"M9 9h11v11H9ZM5 15H4V4h11v1","trash":"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5","mic":"M12 3a3 3 0 0 0-3 3v5a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3ZM5 11a7 7 0 0 0 14 0M12 18v3M9 21h6","download":"M12 4v11M7 10l5 5 5-5M5 20h14","upload":"M12 15V4M7 9l5-5 5 5M5 20h14","refresh":"M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5","book":"M12 6.5C10 5 7 4.5 3 5v13c4-.5 7 0 9 1.5 2-1.5 5-2 9-1.5V5c-4-.5-7 0-9 1.5ZM12 6.5v13","speaker":"M4 9.5v5h3.5L12 18V6L7.5 9.5H4ZM15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10","heart":"M12 20C6 15.5 3.5 12.5 3.5 9A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 8.5 2c0 3.5-2.5 6.5-8.5 11Z"}
   var cx = function () { return Array.prototype.filter.call(arguments, Boolean).join(' ') }
   var rest = function (p, own) { var o = {}; for (var k in p) if (own.indexOf(k) < 0) o[k] = p[k]; return o }
   // What the parts do, with no framework: where a box that opens goes, when it closes, notes, files, row keys.
@@ -130,7 +130,7 @@ function accepts(file, accept) {
 
   function Confirm(p) {
     var s = R.useState(!!p.defaultAsking), asking = s[0], set = s[1]
-    if (!asking) return h(Button, { variant: 'danger', size: p.size, icon: p.icon, disabled: p.disabled, 'aria-label': p.label, onClick: function () { set(true) } }, p.children)
+    if (!asking) return h(Button, { variant: 'danger', className: p.icon && !p.children ? 'ss-btn-icon' : undefined, size: p.size, icon: p.icon, disabled: p.disabled, 'aria-label': p.label, onClick: function () { set(true) } }, p.children)
     return h('span', { className: 'ss-confirm', role: 'group' }, h('span', null, p.question),
       h(Button, { variant: 'delete', size: p.size, onClick: function () { set(false); if (p.onConfirm) p.onConfirm() } }, p.action),
       h(Button, { size: p.size, onClick: function () { set(false) } }, 'Cancel'))
@@ -174,7 +174,7 @@ function accepts(file, accept) {
   }
 
   function PageHeader(p) {
-    return h('header', { className: 'ss-pagehead' }, h('div', null, h('h1', null, p.title), p.children && h('p', null, p.children)), p.actions && h('div', { className: 'ss-row' }, p.actions))
+    return h('header', { className: 'ss-pagehead' }, h('div', null, h('h1', null, p.title), p.children && h('div', { className: 'ss-said' }, p.children)), p.actions && h('div', { className: 'ss-row' }, p.actions))
   }
 
   function Tabs(p) {
@@ -273,7 +273,7 @@ function accepts(file, accept) {
 
   function Banner(p) {
     var t = p.tone || 'info'
-    return h('div', { className: 'ss-banner ss-' + t, role: t === 'bad' ? 'alert' : 'status' }, h(Icon, { name: TONE_ICON[t] }), h('p', null, p.children), p.action)
+    return h('div', { className: 'ss-banner ss-' + t, role: t === 'bad' ? 'alert' : 'status' }, h(Icon, { name: TONE_ICON[t] }), h('div', { className: 'ss-said' }, p.children), p.action)
   }
 
   function Note(p) {
@@ -296,7 +296,7 @@ function accepts(file, accept) {
       if (!p.open && d.open) d.close()
     }, [p.open, p.still])
     useCloseOnLeave(ref, p.still)
-    return h('dialog', { ref: ref, onMouseDown: p.closeOutside && function (e) { if (pressedOutside(e, ref.current)) ref.current.close() }, className: cx('ss-dialog', p.still && 'ss-dialog-still'), open: p.still ? true : undefined, 'aria-labelledby': id, onClose: p.onClose },
+    return h('dialog', { ref: ref, onMouseDown: p.closeOutside && function (e) { if (pressedOutside(e, ref.current)) { e.preventDefault(); ref.current.close() } }, className: cx('ss-dialog', p.still && 'ss-dialog-still'), open: p.still ? true : undefined, 'aria-labelledby': id, onClose: p.onClose },
       h('h2', { id: id }, p.title), p.children, h('div', { className: 'ss-dialog-actions' }, p.actions))
   }
 
@@ -338,7 +338,7 @@ function accepts(file, accept) {
   }
 
   function EmptyState(p) {
-    return h('div', { className: 'ss-empty' }, p.icon && h(Icon, { name: p.icon, size: 28 }), h('p', null, p.children), p.action)
+    return h('div', { className: 'ss-empty' }, p.icon && h(Icon, { name: p.icon, size: 28 }), h('div', { className: 'ss-said' }, p.children), p.action)
   }
 
   /* Charts */
@@ -449,7 +449,7 @@ function chartShape(p, W, bars) {
   function NavBar(p) {
     var s = R.useState(false), open = s[0], set = s[1], btn = R.useRef(null)
     return h('header', { className: 'ss-bar', 'data-open': open ? '' : undefined, onKeyDown: function (e) { if (e.key === 'Escape' && open && !e.defaultPrevented) { set(false); btn.current.focus() } } },
-      h('a', { className: 'ss-brand', href: p.home || '/' }, p.logo, p.name),
+      h('a', { className: 'ss-brand', href: p.home || '/', onClick: p.onSelect && function (e) { if (plainPress(e)) { e.preventDefault(); set(false); p.onSelect({ label: p.name, href: p.home || '/' }) } } }, p.logo, p.name),
       h('nav', { className: 'ss-bar-links', 'aria-label': 'Main', onClick: function (e) { if (e.target.closest('a')) set(false) } }, links(p)),
       p.children && h('div', { className: 'ss-bar-end' }, p.children),
       h('button', { ref: btn, type: 'button', className: 'ss-btn ss-menu-btn', 'aria-expanded': open, onClick: function () { set(!open) } }, 'Menu'))

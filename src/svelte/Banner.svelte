@@ -6,4 +6,4 @@
   let t = $derived(tone || 'info')
 </script>
 
-<div class={'ss-banner ss-' + t} role={t === 'bad' ? 'alert' : 'status'}><Icon name={TONE_ICON[t]} /><p>{@render children?.()}</p><Slot x={action} /></div>
+<div class={'ss-banner ss-' + t} role={t === 'bad' ? 'alert' : 'status'}><Icon name={TONE_ICON[t]} /><div class="ss-said">{@render children?.()}</div><Slot x={action} /></div>

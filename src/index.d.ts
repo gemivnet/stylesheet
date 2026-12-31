@@ -1,14 +1,14 @@
 import type * as React from 'react'
 type Node = React.ReactNode
 export type Tone = 'good' | 'info' | 'warn' | 'bad'
-export type IconName = 'home' | 'food' | 'weight' | 'activity' | 'more' | 'plus' | 'check' | 'chevL' | 'chevR' | 'chevD' | 'search' | 'camera' | 'flame' | 'link' | 'star' | 'bell' | 'edit' | 'trend' | 'walk' | 'gear' | 'info' | 'drop' | 'close' | 'chevU' | 'menu' | 'external' | 'warning' | 'copy' | 'trash' | 'mic' | 'download' | 'upload' | 'refresh'
+export type IconName = 'home' | 'food' | 'weight' | 'activity' | 'more' | 'plus' | 'check' | 'chevL' | 'chevR' | 'chevD' | 'search' | 'camera' | 'flame' | 'link' | 'star' | 'bell' | 'edit' | 'trend' | 'walk' | 'gear' | 'info' | 'drop' | 'close' | 'chevU' | 'menu' | 'external' | 'warning' | 'copy' | 'trash' | 'mic' | 'download' | 'upload' | 'refresh' | 'book' | 'speaker' | 'heart'
 export type Option = string | { value: string; label: string }
 export type DataColor = 'blue' | 'orange' | 'violet' | 'teal' | 'green' | 'slate' | 'pink' | 'neutral'
 
 export interface IconProps { name: IconName; size?: number; label?: string }
 export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'size'> { variant?: 'quiet' | 'primary' | 'ghost' | 'danger' | 'delete'; size?: 'sm' | 'xs'; icon?: IconName; href?: string; target?: string; rel?: string; download?: string | boolean }
 export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> { icon: IconName; label: string; variant?: ButtonProps['variant']; size?: ButtonProps['size'] }
-export interface ConfirmProps { question: string; action: string; onConfirm?: () => void; size?: ButtonProps['size']; defaultAsking?: boolean; disabled?: boolean; icon?: IconName; /** what a screen reader says when the button shows only an icon */ label?: string; children: Node }
+export interface ConfirmProps { question: string; action: string; onConfirm?: () => void; size?: ButtonProps['size']; defaultAsking?: boolean; disabled?: boolean; icon?: IconName; /** what a screen reader says when the button shows only an icon */ label?: string; children?: Node }
 export interface SegmentedProps { label: string; options: Option[]; value: string; onChange?: (value: string) => void }
 export interface ChipProps { on?: boolean; onChange?: (on: boolean) => void; children: Node }
 export interface FieldProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'prefix'> { label: string; hint?: string; error?: string; prefix?: Node; suffix?: Node; options?: Option[]; multiline?: boolean; rows?: number; compact?: boolean }

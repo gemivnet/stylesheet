@@ -26,6 +26,9 @@ body, [data-theme] {
 }
 body { margin: 0; overflow-wrap: break-word; }
 
+/* `hidden` hides, also where a part sets its own display. */
+[class*="ss-"][hidden] { display: none; }
+
 /* Focus: one ring everywhere. */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; }
 
@@ -64,8 +67,8 @@ body { margin: 0; overflow-wrap: break-word; }
 .ss-btn:disabled, .ss-btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; box-shadow: none; }
 
 /* Choice: an answer to pick. Right and wrong are said twice, in color and with a mark. */
-.ss-choice { justify-content: flex-start; padding-block: var(--space-2); border-radius: var(--r-card); text-align: left; white-space: normal; font-weight: 500; }
-.ss-choice:disabled, .ss-choice[aria-disabled="true"] { opacity: 1; }
+.ss-choice { justify-content: flex-start; padding-block: var(--space-2); border-radius: var(--r-card); text-align: left; white-space: normal; overflow-wrap: anywhere; font-weight: 500; }
+.ss-choice:disabled, .ss-choice[aria-disabled="true"] { opacity: 1; box-shadow: var(--shadow-control); }
 .ss-btn.ss-right, .ss-btn.ss-right:hover { color: var(--good-ink); background: var(--good-soft); box-shadow: inset 0 0 0 1.5px var(--good-ink); }
 .ss-btn.ss-wrong, .ss-btn.ss-wrong:hover { color: var(--bad-ink); background: var(--bad-soft); box-shadow: inset 0 0 0 1.5px var(--bad-ink); }
 .ss-btn.ss-picked, .ss-btn.ss-picked:hover { color: var(--accent-ink); background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px var(--accent-ink); }
@@ -93,7 +96,7 @@ body { margin: 0; overflow-wrap: break-word; }
 .ss-seg button:focus-visible { outline-offset: 0; }
 
 /* Chip: a filter that is on or off. */
-.ss-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px; border: 0; box-shadow: var(--shadow-control); border-radius: var(--r-control); background: var(--raised); color: var(--ink-2); font: 500 13px/1.4 var(--font-sans); cursor: pointer; }
+.ss-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 0 10px; border: 0; box-shadow: var(--shadow-control); border-radius: var(--r-control); background: var(--raised); color: var(--ink-2); font: 500 13px/1.4 var(--font-sans); text-decoration: none; cursor: pointer; }
 @media (hover: hover) { .ss-chip:hover { background: var(--sunken); } }
 .ss-chip[aria-pressed="true"] { background: var(--accent-soft); box-shadow: inset 0 0 0 1.5px var(--accent-ink); color: var(--accent-ink); }
 
@@ -136,7 +139,7 @@ textarea.ss-input { min-height: 88px; resize: vertical; }
 /* Page header */
 .ss-pagehead { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-3) var(--space-4); margin-bottom: var(--space-5); }
 .ss-pagehead h1 { margin: 0; font: 700 26px/1.2 var(--font-sans); letter-spacing: -0.02em; }
-.ss-pagehead p { margin: var(--space-1) 0 0; max-width: 62ch; color: var(--ink-2); }
+.ss-pagehead :is(p, .ss-said) { margin: var(--space-1) 0 0; max-width: 62ch; color: var(--ink-2); }
 
 /* Tabs: links, so the address remembers which one is open. */
 .ss-tabs { display: flex; gap: var(--space-1); overflow-x: auto; scrollbar-width: none; }
@@ -233,9 +236,8 @@ textarea.ss-input { min-height: 88px; resize: vertical; }
 .ss-info { color: var(--info-ink); background: var(--info-soft); border-color: transparent; }
 
 /* Banner */
-.ss-banner[hidden] { display: none; }
 .ss-banner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); padding: 10px 14px; border: 0; border-radius: var(--r-card); }
-.ss-banner p { flex: 1 1 200px; margin: 0; color: var(--ink); }
+.ss-banner :is(p, .ss-said) { flex: 1 1 200px; margin: 0; color: var(--ink); }
 
 /* Notes at the bottom of the screen */
 .ss-notes { position: fixed; z-index: 60; inset: auto auto calc(var(--ss-notes-bottom, 18px) + env(safe-area-inset-bottom)) 50%; transform: translateX(-50%); display: grid; gap: 6px; justify-items: center; width: min(560px, calc(100vw - 24px)); margin: 0; padding: 0; border: 0; overflow: visible; color: inherit; background: none; pointer-events: none; }
@@ -257,7 +259,7 @@ textarea.ss-input { min-height: 88px; resize: vertical; }
 /* Empty */
 .ss-empty { display: grid; justify-items: center; gap: var(--space-2); padding: 28px 16px; text-align: center; color: var(--ink-2); }
 .ss-empty > .ss-icon { color: var(--muted); }
-.ss-empty p { margin: 0; max-width: 44ch; }
+.ss-empty :is(p, .ss-said) { margin: 0; max-width: 44ch; }
 
 /* Charts */
 .ss-chart { position: relative; min-width: 0; }
@@ -407,7 +409,6 @@ textarea.ss-input-sm { min-height: 64px; }
 .ss-pop { position: relative; display: inline-block; }
 .ss-pop-box { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; width: max-content; margin: 0; border: 0; min-width: 100%; max-width: min(360px, calc(100vw - 24px)); max-height: min(420px, 70vh); overflow: auto; padding: var(--space-3); color: var(--ink); background: var(--surface); border-radius: var(--radius-lg); box-shadow: var(--shadow-float); }
 .ss-pop-end > .ss-pop-box { left: auto; right: 0; }
-.ss-pop-box[hidden] { display: none; }
 .ss-menu { padding: 6px; }
 .ss-menu-item { display: flex; align-items: center; gap: var(--space-2); width: 100%; min-height: 36px; padding: 0 10px; border: 0; border-radius: var(--r-control); background: none; color: var(--ink); font: 400 15px/1.4 var(--font-sans); text-align: left; text-decoration: none; cursor: pointer; }
 .ss-menu-item:is(:hover, :focus-visible, [aria-selected="true"]) { background: var(--accent-soft); }

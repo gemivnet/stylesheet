@@ -28,4 +28,4 @@
 </script>
 
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
-<dialog bind:this={dialog} class={cx('ss-dialog', still && 'ss-dialog-still')} open={still ? true : undefined} aria-labelledby={id} onclose={closed} onmousedown={(e) => { if (closeOutside && pressedOutside(e, dialog)) dialog.close() }}><h2 {id}><Slot x={title} /></h2>{@render children?.()}<div class="ss-dialog-actions"><Slot x={actions} /></div></dialog>
+<dialog bind:this={dialog} class={cx('ss-dialog', still && 'ss-dialog-still')} open={still ? true : undefined} aria-labelledby={id} onclose={closed} onmousedown={(e) => { if (closeOutside && pressedOutside(e, dialog)) { e.preventDefault(); dialog.close() } }}><h2 {id}><Slot x={title} /></h2>{@render children?.()}<div class="ss-dialog-actions"><Slot x={actions} /></div></dialog>

@@ -29,7 +29,7 @@
 
   function Confirm(p) {
     var s = R.useState(!!p.defaultAsking), asking = s[0], set = s[1]
-    if (!asking) return h(Button, { variant: 'danger', size: p.size, icon: p.icon, disabled: p.disabled, 'aria-label': p.label, onClick: function () { set(true) } }, p.children)
+    if (!asking) return h(Button, { variant: 'danger', className: p.icon && !p.children ? 'ss-btn-icon' : undefined, size: p.size, icon: p.icon, disabled: p.disabled, 'aria-label': p.label, onClick: function () { set(true) } }, p.children)
     return h('span', { className: 'ss-confirm', role: 'group' }, h('span', null, p.question),
       h(Button, { variant: 'delete', size: p.size, onClick: function () { set(false); if (p.onConfirm) p.onConfirm() } }, p.action),
       h(Button, { size: p.size, onClick: function () { set(false) } }, 'Cancel'))
@@ -73,7 +73,7 @@
   }
 
   function PageHeader(p) {
-    return h('header', { className: 'ss-pagehead' }, h('div', null, h('h1', null, p.title), p.children && h('p', null, p.children)), p.actions && h('div', { className: 'ss-row' }, p.actions))
+    return h('header', { className: 'ss-pagehead' }, h('div', null, h('h1', null, p.title), p.children && h('div', { className: 'ss-said' }, p.children)), p.actions && h('div', { className: 'ss-row' }, p.actions))
   }
 
   function Tabs(p) {
@@ -172,7 +172,7 @@
 
   function Banner(p) {
     var t = p.tone || 'info'
-    return h('div', { className: 'ss-banner ss-' + t, role: t === 'bad' ? 'alert' : 'status' }, h(Icon, { name: TONE_ICON[t] }), h('p', null, p.children), p.action)
+    return h('div', { className: 'ss-banner ss-' + t, role: t === 'bad' ? 'alert' : 'status' }, h(Icon, { name: TONE_ICON[t] }), h('div', { className: 'ss-said' }, p.children), p.action)
   }
 
   function Note(p) {
@@ -195,7 +195,7 @@
       if (!p.open && d.open) d.close()
     }, [p.open, p.still])
     useCloseOnLeave(ref, p.still)
-    return h('dialog', { ref: ref, onMouseDown: p.closeOutside && function (e) { if (pressedOutside(e, ref.current)) ref.current.close() }, className: cx('ss-dialog', p.still && 'ss-dialog-still'), open: p.still ? true : undefined, 'aria-labelledby': id, onClose: p.onClose },
+    return h('dialog', { ref: ref, onMouseDown: p.closeOutside && function (e) { if (pressedOutside(e, ref.current)) { e.preventDefault(); ref.current.close() } }, className: cx('ss-dialog', p.still && 'ss-dialog-still'), open: p.still ? true : undefined, 'aria-labelledby': id, onClose: p.onClose },
       h('h2', { id: id }, p.title), p.children, h('div', { className: 'ss-dialog-actions' }, p.actions))
   }
 
@@ -237,7 +237,7 @@
   }
 
   function EmptyState(p) {
-    return h('div', { className: 'ss-empty' }, p.icon && h(Icon, { name: p.icon, size: 28 }), h('p', null, p.children), p.action)
+    return h('div', { className: 'ss-empty' }, p.icon && h(Icon, { name: p.icon, size: 28 }), h('div', { className: 'ss-said' }, p.children), p.action)
   }
 
   /* Charts */
@@ -289,7 +289,7 @@
   function NavBar(p) {
     var s = R.useState(false), open = s[0], set = s[1], btn = R.useRef(null)
     return h('header', { className: 'ss-bar', 'data-open': open ? '' : undefined, onKeyDown: function (e) { if (e.key === 'Escape' && open && !e.defaultPrevented) { set(false); btn.current.focus() } } },
-      h('a', { className: 'ss-brand', href: p.home || '/' }, p.logo, p.name),
+      h('a', { className: 'ss-brand', href: p.home || '/', onClick: p.onSelect && function (e) { if (plainPress(e)) { e.preventDefault(); set(false); p.onSelect({ label: p.name, href: p.home || '/' }) } } }, p.logo, p.name),
       h('nav', { className: 'ss-bar-links', 'aria-label': 'Main', onClick: function (e) { if (e.target.closest('a')) set(false) } }, links(p)),
       p.children && h('div', { className: 'ss-bar-end' }, p.children),
       h('button', { ref: btn, type: 'button', className: 'ss-btn ss-menu-btn', 'aria-expanded': open, onClick: function () { set(!open) } }, 'Menu'))

@@ -4,4 +4,4 @@
   let { icon, action, children } = $props()
 </script>
 
-<div class="ss-empty">{#if icon}<Icon name={icon} size={28} />{/if}<p>{@render children?.()}</p><Slot x={action} /></div>
+<div class="ss-empty">{#if icon}<Icon name={icon} size={28} />{/if}<div class="ss-said">{@render children?.()}</div><Slot x={action} /></div>

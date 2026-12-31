@@ -12,7 +12,7 @@ One design system and component library, for small self-hosted apps.
 ## Use it
 
 ```
-npm install https://github.com/gemivnet/stylesheet/archive/refs/tags/v2.0.0.tar.gz
+npm install https://github.com/gemivnet/stylesheet/archive/refs/tags/v2.0.1.tar.gz
 ```
 
 ```html
