@@ -1,207 +1,50 @@
 [
- {
-  "name": "Icon",
-  "group": "Media",
-  "subtitle": "24px line icons in one stroke",
-  "height": 155
- },
- {
-  "name": "Button",
-  "group": "Actions",
-  "subtitle": "Quiet by default, one primary a view",
-  "height": 269
- },
- {
-  "name": "IconButton",
-  "group": "Actions",
-  "subtitle": "Square button for well-known icons",
-  "height": 105
- },
- {
-  "name": "Confirm",
-  "group": "Actions",
-  "subtitle": "Asks once, in place",
-  "height": 213
- },
- {
-  "name": "Segmented",
-  "group": "Actions",
-  "subtitle": "Pick one of two to four views",
-  "height": 105
- },
- {
-  "name": "Choice",
-  "group": "Actions",
-  "subtitle": "An answer to pick, right or wrong",
-  "height": 300
- },
- {
-  "name": "Key",
-  "group": "Actions",
-  "subtitle": "The shortcut for a button",
-  "height": 105
- },
- {
-  "name": "Chip",
-  "group": "Actions",
-  "subtitle": "A filter that is on or off",
-  "height": 89
- },
- {
-  "name": "Field",
-  "group": "Forms",
-  "subtitle": "Label, control, hint or error",
-  "height": 408
- },
- {
-  "name": "Checkbox",
-  "group": "Forms",
-  "subtitle": "A yes or no setting",
-  "height": 153
- },
- {
-  "name": "AppShell",
-  "group": "Layout",
-  "subtitle": "Menu and page",
-  "height": 1139,
-  "stacked": true
- },
- {
-  "name": "PageHeader",
-  "group": "Layout",
-  "subtitle": "Title, one line, main action",
-  "height": 198
- },
- {
-  "name": "ActionBar",
-  "group": "Layout",
-  "subtitle": "The next step, under the thumb",
-  "height": 170
- },
- {
-  "name": "Panel",
-  "group": "Layout",
-  "subtitle": "The card everything sits in",
-  "height": 286
- },
- {
-  "name": "Tabs",
-  "group": "Layout",
-  "subtitle": "Sections of one page, as links",
-  "height": 102
- },
- {
-  "name": "DataTable",
-  "group": "Data",
-  "subtitle": "Sorts, and says how much it shows",
-  "height": 380
- },
- {
-  "name": "RowList",
-  "group": "Data",
-  "subtitle": "Label left, figure right",
-  "height": 348
- },
- {
-  "name": "KeyValue",
-  "group": "Data",
-  "subtitle": "Labelled facts, empty ones left out",
-  "height": 226
- },
- {
-  "name": "Stat",
-  "group": "Data",
-  "subtitle": "One figure and what it means",
-  "height": 254
- },
- {
-  "name": "Meter",
-  "group": "Data",
-  "subtitle": "A value against a limit",
-  "height": 138
- },
- {
-  "name": "SplitBar",
-  "group": "Data",
-  "subtitle": "How a whole divides",
-  "height": 200
- },
- {
-  "name": "Ring",
-  "group": "Data",
-  "subtitle": "One share of a whole",
-  "height": 190
- },
- {
-  "name": "BarChart",
-  "group": "Data",
-  "subtitle": "Amounts per period, stacked",
-  "height": 350
- },
- {
-  "name": "LineChart",
-  "group": "Data",
-  "subtitle": "A measure over time",
-  "height": 350
- },
- {
-  "name": "Tag",
-  "group": "Status",
-  "subtitle": "One word of status",
-  "height": 114
- },
- {
-  "name": "Banner",
-  "group": "Status",
-  "subtitle": "A message that stays",
-  "height": 342
- },
- {
-  "name": "Note",
-  "group": "Status",
-  "subtitle": "Says what just happened, then goes",
-  "height": 217
- },
- {
-  "name": "Dialog",
-  "group": "Status",
-  "subtitle": "One question, two buttons",
-  "height": 233
- },
- {
-  "name": "EmptyState",
-  "group": "Status",
-  "subtitle": "Why there is nothing here",
-  "height": 278
- },
- {
-  "name": "Switch",
-  "group": "Forms",
-  "subtitle": "On or off, at once",
-  "height": 150
- },
- {
-  "name": "Progress",
-  "group": "Data",
-  "subtitle": "How far a job is",
-  "height": 170
- },
- {
-  "name": "Dot",
-  "group": "Status",
-  "subtitle": "A mark of status beside words",
-  "height": 105
- },
- {
-  "name": "Well",
-  "group": "Layout",
-  "subtitle": "A quiet box inside a card",
-  "height": 190
- },
- {
-  "name": "Sheet",
-  "group": "Status",
-  "subtitle": "Rises from the bottom edge",
-  "height": 260
- }
+  {"name": "Icon", "group": "Media", "subtitle": "24px line icons in one stroke", "height": 155},
+  {"name": "Button", "group": "Actions", "subtitle": "Quiet by default, one primary a view", "height": 269},
+  {"name": "IconButton", "group": "Actions", "subtitle": "Square button for well-known icons", "height": 105},
+  {"name": "Confirm", "group": "Actions", "subtitle": "Asks once, in place", "height": 213},
+  {"name": "Segmented", "group": "Actions", "subtitle": "Pick one of two to four views", "height": 105},
+  {"name": "Choice", "group": "Actions", "subtitle": "An answer to pick, right or wrong", "height": 300},
+  {"name": "Key", "group": "Actions", "subtitle": "The shortcut for a button", "height": 105},
+  {"name": "Chip", "group": "Actions", "subtitle": "A filter that is on or off", "height": 89},
+  {"name": "Field", "group": "Forms", "subtitle": "Label, control, hint or error", "height": 408},
+  {"name": "Checkbox", "group": "Forms", "subtitle": "A yes or no setting", "height": 153},
+  {"name": "AppShell", "group": "Layout", "subtitle": "Menu and page", "height": 1139, "stacked": true},
+  {"name": "PageHeader", "group": "Layout", "subtitle": "Title, one line, main action", "height": 198},
+  {"name": "ActionBar", "group": "Layout", "subtitle": "The next step, under the thumb", "height": 170},
+  {"name": "Panel", "group": "Layout", "subtitle": "The card everything sits in", "height": 286},
+  {"name": "Tabs", "group": "Layout", "subtitle": "Sections of one page, as links", "height": 102},
+  {"name": "DataTable", "group": "Data", "subtitle": "Sorts, and says how much it shows", "height": 380},
+  {"name": "RowList", "group": "Data", "subtitle": "Label left, figure right", "height": 348},
+  {"name": "KeyValue", "group": "Data", "subtitle": "Labelled facts, empty ones left out", "height": 226},
+  {"name": "Stat", "group": "Data", "subtitle": "One figure and what it means", "height": 254},
+  {"name": "Meter", "group": "Data", "subtitle": "A value against a limit", "height": 138},
+  {"name": "SplitBar", "group": "Data", "subtitle": "How a whole divides", "height": 200},
+  {"name": "Ring", "group": "Data", "subtitle": "One share of a whole", "height": 190},
+  {"name": "BarChart", "group": "Data", "subtitle": "Amounts per period, stacked", "height": 350},
+  {"name": "LineChart", "group": "Data", "subtitle": "A measure over time", "height": 350},
+  {"name": "Tag", "group": "Status", "subtitle": "One word of status", "height": 114},
+  {"name": "Banner", "group": "Status", "subtitle": "A message that stays", "height": 342},
+  {"name": "Note", "group": "Status", "subtitle": "Says what just happened, then goes", "height": 217},
+  {"name": "Dialog", "group": "Status", "subtitle": "One question, two buttons", "height": 233},
+  {"name": "EmptyState", "group": "Status", "subtitle": "Why there is nothing here", "height": 278},
+  {"name": "Switch", "group": "Forms", "subtitle": "On or off, at once", "height": 150},
+  {"name": "Progress", "group": "Data", "subtitle": "How far a job is", "height": 170},
+  {"name": "Dot", "group": "Status", "subtitle": "A mark of status beside words", "height": 105},
+  {"name": "Well", "group": "Layout", "subtitle": "A quiet box inside a card", "height": 190},
+  {"name": "Sheet", "group": "Status", "subtitle": "Rises from the bottom edge", "height": 260},
+  {"name": "Hero", "group": "Data", "subtitle": "The one figure a page is about", "height": 330},
+  {"name": "NavBar", "group": "Layout", "subtitle": "The floating menu of a page app", "height": 120},
+  {"name": "BottomBar", "group": "Layout", "subtitle": "The main menu of a phone app", "height": 110},
+  {"name": "Popover", "group": "Actions", "subtitle": "A small box under its button", "height": 110},
+  {"name": "Menu", "group": "Actions", "subtitle": "A list of actions", "height": 110},
+  {"name": "Combobox", "group": "Forms", "subtitle": "A field that searches a list", "height": 150},
+  {"name": "CommandPalette", "group": "Actions", "subtitle": "Find and go, from the keyboard", "height": 330},
+  {"name": "FileDrop", "group": "Forms", "subtitle": "Drop a file or choose one", "height": 190},
+  {"name": "Steps", "group": "Status", "subtitle": "Where you are in a fixed order", "height": 110},
+  {"name": "Toolbar", "group": "Layout", "subtitle": "Search, filters and actions over a list", "height": 130},
+  {"name": "Breadcrumbs", "group": "Layout", "subtitle": "The way back up", "height": 90},
+  {"name": "Skeleton", "group": "Status", "subtitle": "The shape of what is loading", "height": 120},
+  {"name": "Tooltip", "group": "Status", "subtitle": "A word on hover or focus", "height": 120},
+  {"name": "Notes", "group": "Status", "subtitle": "The queue of notes", "height": 110}
 ]

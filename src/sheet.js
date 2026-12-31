@@ -245,77 +245,168 @@
     }, [])
     return [ref, s[0]]
   }
-  var plain = function (n) { return n.toLocaleString('en-US') }
-  function ticksFor(lo, hi) {
-    var raw = (hi - lo) / 3 || 1, p = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / p, step = (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p, out = []
-    for (var v = Math.floor(lo / step) * step; v < hi + step * .999; v += step) out.push(+v.toFixed(10))
-    return out
-  }
+  /* chart shape (written by scripts/build.mjs) */
   function legend(items) { return h('div', { className: 'ss-legend' }, items.map(function (s) { return h('span', { key: s.label }, h('i', { className: 'ss-swatch', style: { background: 'var(--data-' + s.color + ')' } }), s.label) })) }
   function hidden(caption, labels, series, f) {
     return h('div', { className: 'ss-sr' }, h('table', null, h('caption', null, caption), h('thead', null, h('tr', null, h('td', null), series.map(function (s) { return h('th', { key: s.label, scope: 'col' }, s.label) }))),
       h('tbody', null, labels.map(function (l, i) { return h('tr', { key: i }, h('th', { scope: 'row' }, l), series.map(function (s) { return h('td', { key: s.label }, s.values[i] == null ? '' : f(s.values[i])) })) }))))
   }
-  var COLORS = ['blue', 'orange', 'violet', 'teal', 'green', 'slate', 'pink', 'neutral']
-  var named = function (series) { return series.map(function (s, i) { return Object.assign({ color: COLORS[i % 8] }, s) }) }
-
   function chart(p, bars) {
-    var w = useWidth(), W = w[1], H = p.height || 180, f = p.format || plain, series = named(p.series), n = p.labels.length
-    var hv = R.useState(null), hover = hv[0], setHover = hv[1]
-    var tops = [], lows = [0]
-    p.labels.forEach(function (_, i) {
-      var vs = series.map(function (s) { return s.values[i] }).filter(function (v) { return v != null })
-      if (bars) tops.push(vs.reduce(function (a, b) { return a + b }, 0)); else { tops = tops.concat(vs); lows = lows.concat(vs) }
-    })
-    if (p.limit != null) tops.push(p.limit)
-    var lo = bars || !p.fit ? 0 : Math.min.apply(null, lows.slice(1)), t = ticksFor(lo, Math.max.apply(null, tops)), lo2 = t[0], hi = t[t.length - 1]
-    var left = 10 + 7 * Math.max.apply(null, t.map(function (v) { return f(v).length })), right = 8, top = 18, bottom = 22
-    var pw = Math.max(10, W - left - right), band = pw / (bars ? n : Math.max(1, n - 1))
-    var X = function (i) { return left + (bars ? (i + .5) * band : i * band) }
-    var Y = function (v) { return top + (H - top - bottom) * (1 - (v - lo2) / (hi - lo2)) }
-    var every = Math.ceil(n / Math.max(1, Math.floor(pw / (12 + (bars ? 7 : 11) * Math.max.apply(null, p.labels.map(function (l) { return l.length }))))))
-    var move = function (e) { var x = e.clientX - e.currentTarget.getBoundingClientRect().left - left, i = bars ? Math.floor(x / band) : Math.round(x / band); setHover(i >= 0 && i < n ? i : null) }
-    var key = function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); setHover(function (o) { return Math.max(0, Math.min(n - 1, (o == null ? (d > 0 ? -1 : n) : o) + d)) }) } }
-    var marks = []
-    if (bars) p.labels.forEach(function (_, i) {
-      var at = 0, bw = Math.max(3, Math.min(44, band * .66))
-      series.forEach(function (s, k) {
-        var v = s.values[i]; if (!v) return
-        var y0 = Y(at), y1 = Y(at + v), last = !series.slice(k + 1).some(function (z) { return z.values[i] }), r = last ? Math.min(3, y0 - y1) : 0, x = X(i) - bw / 2
-        marks.push(h('path', { key: i + s.label, fill: 'var(--data-' + s.color + ')', d: 'M' + x + ',' + (y0 - (k ? 1 : 0)) + 'V' + (y1 + r) + 'q0,' + -r + ' ' + r + ',' + -r + 'h' + (bw - 2 * r) + 'q' + r + ',0 ' + r + ',' + r + 'V' + (y0 - (k ? 1 : 0)) + 'Z' }))
-        at += v
-      })
-    })
-    else series.forEach(function (s) {
-      var d = '', pen = false
-      s.values.forEach(function (v, i) { if (v == null) { pen = false; return } d += (pen ? 'L' : 'M') + X(i) + ',' + Y(v); pen = true })
-      marks.push(h('path', { key: s.label, d: d, fill: 'none', stroke: 'var(--data-' + s.color + ')', strokeWidth: 2, strokeLinejoin: 'round' }))
-      if (hover != null && s.values[hover] != null) marks.push(h('circle', { key: s.label + 'c', cx: X(hover), cy: Y(s.values[hover]), r: 4, fill: 'var(--data-' + s.color + ')', stroke: 'var(--surface)', strokeWidth: 2 }))
-    })
-    var li = n - 1, lastTotal = bars ? series.reduce(function (a, s) { return a + (s.values[li] || 0) }, 0) : series[0].values[li]
+    var w = useWidth(), c = chartShape(p, w[1], bars), W = c.W, H = c.H, n = c.n, f = c.f
+    var hv = R.useState(null), hover = hv[0] != null && hv[0] < n ? hv[0] : null, setHover = hv[1]
+    var move = function (e) { setHover(c.at(e.clientX - e.currentTarget.getBoundingClientRect().left)) }
+    var key = function (e) { var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d && n) { e.preventDefault(); setHover(function (o) { return Math.max(0, Math.min(n - 1, (o == null ? (d > 0 ? -1 : n) : o) + d)) }) } }
     return h('div', { className: 'ss-chart', ref: w[0] },
       h('svg', { height: H, role: 'img', 'aria-label': p.label, tabIndex: 0, onMouseMove: move, onMouseLeave: function () { setHover(null) }, onKeyDown: key, onBlur: function () { setHover(null) } },
-        t.map(function (v) { return h('g', { key: v }, h('line', { x1: left, x2: W - right, y1: Y(v), y2: Y(v), className: v === 0 ? 'axis' : 'gridline' }), h('text', { x: left - 8, y: Y(v) + 4, textAnchor: 'end' }, f(v))) }),
-        bars && hover != null && h('rect', { x: left + hover * band, y: top, width: band, height: H - top - bottom, fill: 'var(--sunken)' }),
-        marks,
-        p.limit != null && h('g', null, h('path', { className: 'limit', d: 'M' + left + ',' + Y(p.limit) + 'H' + (W - right) }), h('text', { x: left + 4, y: Y(p.limit) - 6 }, p.limitLabel)),
-        lastTotal != null && h('text', { className: 'val', x: bars ? X(li) : W - right, y: Y(lastTotal) + (!bars && series[0].values[li - 1] > lastTotal && Y(lastTotal) + 20 < H - bottom ? 18 : -7), textAnchor: bars ? 'middle' : 'end' }, f(lastTotal)),
-        p.labels.map(function (l, i) { return (li - i) % every === 0 && h('text', { key: i, x: X(i), y: H - 5, textAnchor: bars ? 'middle' : i === 0 ? 'start' : i === li ? 'end' : 'middle' }, l) })),
-      hover != null && h('div', { className: 'ss-tip', style: { left: Math.max(0, Math.min(W - 150, X(hover) + 10)) } }, h('strong', null, p.labels[hover]), series.map(function (s) { return s.values[hover] != null && h('div', { key: s.label }, h('i', { className: 'ss-swatch', style: { background: 'var(--data-' + s.color + ')' } }), s.label + ' ' + f(s.values[hover])) })),
-      series.length > 1 && legend(series), hidden(p.label, p.labels, series, f))
+        c.ticks.map(function (t) { return h('g', { key: t.v }, h('line', { x1: c.left, x2: W - c.right, y1: t.y, y2: t.y, className: t.v === 0 ? 'axis' : 'gridline' }), h('text', { x: c.left - 8, y: t.y + 4, textAnchor: 'end' }, t.text)) }),
+        bars && hover != null && h('rect', { x: c.left + hover * c.band, y: c.top, width: c.band, height: H - c.top - c.bottom, fill: 'var(--sunken)' }),
+        c.marks.map(function (m) { return bars ? h('path', { key: m.key, fill: 'var(--data-' + m.color + ')', d: m.d }) : h('g', { key: m.key }, m.area && h('path', { className: 'area', d: m.area, fill: 'var(--data-' + m.color + ')' }), h('path', { className: 'line', d: m.d, fill: 'none', stroke: 'var(--data-' + m.color + ')', strokeWidth: 2.5, strokeLinejoin: 'round' })) }),
+        !bars && hover != null && c.series.map(function (s) { return s.values[hover] != null && h('circle', { key: s.label, cx: c.X(hover), cy: c.Y(s.values[hover]), r: 4, fill: 'var(--data-' + s.color + ')', stroke: 'var(--surface)', strokeWidth: 2 }) }),
+        c.limit && h('g', null, h('path', { className: 'limit', d: 'M' + c.left + ',' + c.limit.y + 'H' + (W - c.right) }), h('text', { x: c.left + 4, y: c.limit.y - 6 }, c.limit.text)),
+        c.value && h('text', { className: 'val', x: c.value.x, y: c.value.y, textAnchor: c.value.anchor }, c.value.text),
+        c.names.map(function (l) { return l.show && h('text', { key: l.i, x: l.x, y: H - 5, textAnchor: l.anchor }, l.text) })),
+      hover != null && h('div', { className: 'ss-tip', style: { left: Math.max(0, Math.min(W - 150, c.X(hover) + 10)) } }, h('strong', null, p.labels[hover]), c.series.map(function (s) { return s.values[hover] != null && h('div', { key: s.label }, h('i', { className: 'ss-swatch', style: { background: 'var(--data-' + s.color + ')' } }), s.label + ' ' + f(s.values[hover])) })),
+      c.series.length > 1 && legend(c.series), hidden(p.label, p.labels, c.series, f))
   }
   function BarChart(p) { return chart(p, true) }
   function LineChart(p) { return chart(p, false) }
 
-  /* Shows one example in all three styles, following the page's light or dark. Used by the previews. */
-  function ThreeStyles(p) {
-    var mode = function () { return /-dark$/.test(document.documentElement.getAttribute('data-theme') || '') ? 'dark' : 'light' }
-    var s = R.useState(mode)
-    R.useEffect(function () { var o = new MutationObserver(function () { s[1](mode()) }); o.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] }); return function () { o.disconnect() } }, [])
-    return h('div', { style: { display: 'grid', gridTemplateColumns: p.stacked ? 'minmax(0,1fr)' : 'repeat(3,minmax(0,1fr))' } }, [['paper', 'Paper', 'pine'], ['crisp', 'Crisp', 'azure'], ['soft', 'Soft', 'coral']].map(function (x) {
-      return h('div', { key: x[0], 'data-theme': x[0] + '-' + s[0], 'data-accent': x[2], style: { padding: 16, minWidth: 0 } }, h('div', { className: 'ss-hint', style: { marginBottom: 10 } }, x[1]), h(p.example))
+  /* Parts added in 2.0.0 */
+  function Hero(p) {
+    return h('div', { className: 'ss-hero-wrap' }, h('section', { className: 'ss-hero' }, h('div', { className: 'ss-hero-head' }, h('span', null, p.label), p.tag),
+      h('div', { className: 'ss-hero-value' }, p.value), p.note && h('p', { className: 'ss-hero-note' }, p.note), p.children && h('div', { className: 'ss-hero-body' }, p.children)))
+  }
+
+  function links(nav, icons) {
+    return nav.map(function (n) { return h('a', { key: n.href + n.label, href: n.href, 'aria-current': n.current ? 'page' : undefined }, icons && n.icon && h(Icon, { name: n.icon }), icons ? h('span', null, n.label) : n.label, n.count != null && h('span', { className: 'ss-count' }, n.count)) })
+  }
+  function NavBar(p) {
+    var s = R.useState(false), open = s[0], set = s[1]
+    return h('header', { className: 'ss-bar', 'data-open': open ? '' : undefined, onKeyDown: function (e) { if (e.key === 'Escape' && open) set(false) } },
+      h('a', { className: 'ss-brand', href: p.home || '/' }, p.logo, p.name),
+      h('nav', { className: 'ss-bar-links', 'aria-label': 'Main', onClick: function (e) { if (e.target.closest('a')) set(false) } }, links(p.nav)),
+      p.children && h('div', { className: 'ss-bar-end' }, p.children),
+      h('button', { type: 'button', className: 'ss-btn ss-menu-btn', 'aria-expanded': open, onClick: function () { set(!open) } }, 'Menu'))
+  }
+  function BottomBar(p) { return h('nav', { className: 'ss-bottombar', 'aria-label': 'Main' }, links(p.nav, true)) }
+
+  /* Open and close for anything that hangs under a button: outside press, Escape, and focus back to the button. */
+  function useOpen() {
+    var s = R.useState(false), open = s[0], set = s[1], box = R.useRef(null), btn = R.useRef(null)
+    R.useEffect(function () {
+      if (!open) return
+      var out = function (e) { if (box.current && !box.current.contains(e.target)) set(false) }
+      var esc = function (e) { if (e.key === 'Escape') { e.stopPropagation(); set(false); if (btn.current) btn.current.focus() } }
+      document.addEventListener('pointerdown', out); document.addEventListener('keydown', esc, true)
+      return function () { document.removeEventListener('pointerdown', out); document.removeEventListener('keydown', esc, true) }
+    }, [open])
+    return { open: open, set: set, box: box, btn: btn }
+  }
+  function Popover(p) {
+    var o = useOpen(), id = R.useId()
+    return h('span', { className: cx('ss-pop', p.end && 'ss-pop-end'), ref: o.box },
+      h('button', { ref: o.btn, type: 'button', className: cx('ss-btn', p.variant && 'ss-btn-' + p.variant, p.size && 'ss-btn-' + p.size), 'aria-expanded': o.open, 'aria-controls': id, onClick: function () { o.set(!o.open) } }, p.icon && h(Icon, { name: p.icon }), p.label),
+      h('div', { className: 'ss-pop-box', id: id, hidden: !o.open }, o.open && p.children))
+  }
+  /* Moves focus between the enabled buttons of a menu. */
+  function roam(e, root) {
+    var step = { ArrowDown: 1, ArrowUp: -1, Home: 'first', End: 'last' }[e.key]
+    if (!step) return
+    var all = Array.prototype.slice.call(root.querySelectorAll('[role="menuitem"]:not(:disabled)')), at = all.indexOf(document.activeElement)
+    e.preventDefault()
+    if (all.length) all[step === 'first' ? 0 : step === 'last' ? all.length - 1 : (at + step + all.length) % all.length].focus()
+  }
+  function Menu(p) {
+    var o = useOpen(), id = R.useId(), list = R.useRef(null)
+    R.useEffect(function () { if (o.open && list.current) { var f = list.current.querySelector('[role="menuitem"]:not(:disabled)'); if (f) f.focus() } }, [o.open])
+    return h('span', { className: cx('ss-pop', p.end && 'ss-pop-end'), ref: o.box },
+      h('button', { ref: o.btn, type: 'button', className: cx('ss-btn', p.iconOnly && 'ss-btn-icon', p.variant && 'ss-btn-' + p.variant, p.size && 'ss-btn-' + p.size), 'aria-haspopup': 'menu', 'aria-expanded': o.open, 'aria-controls': id, 'aria-label': p.iconOnly ? p.label : undefined, onClick: function () { o.set(!o.open) } }, p.icon && h(Icon, { name: p.icon }), !p.iconOnly && p.label),
+      h('div', { className: 'ss-pop-box ss-menu', id: id, role: 'menu', 'aria-label': p.label, hidden: !o.open, ref: list, onKeyDown: function (e) { if (e.key === 'Tab') o.set(false); else roam(e, list.current) } },
+        p.items.map(function (m) {
+          return h('button', { key: m.label, type: 'button', role: 'menuitem', tabIndex: -1, className: 'ss-menu-item', 'data-tone': m.tone, disabled: m.disabled, onClick: function () { o.set(false); if (o.btn.current) o.btn.current.focus(); if (m.onSelect) m.onSelect() } }, m.icon && h(Icon, { name: m.icon }), m.label, m.sub && h('span', { className: 'sub' }, m.sub))
+        })))
+  }
+
+  var plainText = function (t) { return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() }
+  function matching(items, text) { var q = plainText(text).split(/\s+/).filter(Boolean); return items.filter(function (i) { var t = plainText(i.label + ' ' + (i.sub || '') + ' ' + (i.group || '')); return q.every(function (w) { return t.indexOf(w) >= 0 }) }) }
+  var wrap = function (at, d, n) { return n ? (at + d + n) % n : 0 }
+
+  function Combobox(p) {
+    var id = R.useId(), items = p.options.map(opt), chosen = items.filter(function (i) { return i.value === p.value })[0]
+    var t = R.useState(null), text = t[0], setText = t[1], a = R.useState(0), at = a[0], setAt = a[1]
+    var open = text != null, found = open ? matching(items, text).slice(0, p.max || 50) : [], now = Math.min(at, Math.max(0, found.length - 1))
+    var pick = function (i) { setText(null); if (p.onChange) p.onChange(i.value) }
+    return h('div', { className: 'ss-field' }, h('label', { className: 'ss-label', htmlFor: id }, p.label),
+      h('div', { className: 'ss-combo' },
+        h('input', { id: id, className: 'ss-input', role: 'combobox', autoComplete: 'off', 'aria-expanded': open, 'aria-controls': id + 'l', 'aria-autocomplete': 'list', 'aria-activedescendant': open && found.length ? id + now : undefined, placeholder: p.placeholder, disabled: p.disabled,
+          value: open ? text : chosen ? chosen.label : '', onFocus: function (e) { e.target.select() }, onClick: function () { if (!open) { setText(''); setAt(0) } }, onBlur: function () { setText(null) },
+          onChange: function (e) { setText(e.target.value); setAt(0) },
+          onKeyDown: function (e) {
+            if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (!open) { setText(''); setAt(0) } else setAt(wrap(now, e.key === 'ArrowDown' ? 1 : -1, found.length)) }
+            else if (e.key === 'Enter' && open) { e.preventDefault(); if (found[now]) pick(found[now]) }
+            else if (e.key === 'Escape' && open) { e.preventDefault(); e.stopPropagation(); setText(null) }
+          } }),
+        h('div', { className: 'ss-pop-box ss-menu', id: id + 'l', role: 'listbox', 'aria-label': p.label, hidden: !open },
+          found.map(function (i, k) { return h('div', { key: i.value, id: id + k, role: 'option', className: 'ss-menu-item', 'aria-selected': k === now, onPointerDown: function (e) { e.preventDefault() }, onClick: function () { pick(i) } }, i.label, i.sub && h('span', { className: 'sub' }, i.sub)) }),
+          open && !found.length && h('div', { className: 'ss-palette-group' }, 'Nothing matched.'))),
+      p.hint && h('p', { className: 'ss-hint' }, p.hint))
+  }
+
+  function CommandPalette(p) {
+    var ref = R.useRef(null), id = R.useId(), t = R.useState(''), text = t[0], a = R.useState(0), at = a[0], setAt = a[1]
+    var found = matching(p.items, text).slice(0, p.max || 50), now = Math.min(at, Math.max(0, found.length - 1))
+    var close = function () { if (p.onClose) p.onClose() }
+    R.useEffect(function () { var d = ref.current; if (p.still || !d) return; if (p.open && !d.open) { t[1](''); setAt(0); d.showModal() } if (!p.open && d.open) d.close() }, [p.open, p.still])
+    R.useEffect(function () { var n = ref.current && ref.current.querySelector('[aria-selected="true"]'); if (n && !p.still) n.scrollIntoView({ block: 'nearest' }) }, [now, text])
+    var run = function (i) { close(); if (i.onSelect) i.onSelect() }
+    return h('dialog', { ref: ref, className: cx('ss-palette', p.still && 'ss-dialog-still'), open: p.still ? true : undefined, 'aria-label': p.label || 'Find anything', onClose: function () { if (p.open) close() }, onClick: function (e) { if (e.target === ref.current) close() } },
+      h('input', { className: 'ss-palette-input', role: 'combobox', 'aria-expanded': true, 'aria-controls': id, 'aria-label': p.label || 'Find anything', 'aria-activedescendant': found.length ? id + now : undefined, placeholder: p.placeholder || 'Type to search', autoComplete: 'off', value: text,
+        onChange: function (e) { t[1](e.target.value); setAt(0) },
+        onKeyDown: function (e) { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); setAt(wrap(now, e.key === 'ArrowDown' ? 1 : -1, found.length)) } else if (e.key === 'Enter' && found[now]) { e.preventDefault(); run(found[now]) } } }),
+      h('div', { className: 'ss-palette-list', id: id, role: 'listbox', 'aria-label': 'Results' },
+        found.map(function (i, k) { return h(R.Fragment, { key: k }, i.group && (!k || found[k - 1].group !== i.group) && h('div', { className: 'ss-palette-group', role: 'presentation' }, i.group), h('div', { id: id + k, role: 'option', className: 'ss-menu-item', 'aria-selected': k === now, onClick: function () { run(i) } }, i.icon && h(Icon, { name: i.icon }), i.label, i.sub && h('span', { className: 'sub' }, i.sub))) }),
+        !found.length && h('div', { className: 'ss-empty' }, h('p', null, 'Nothing matched.'))))
+  }
+
+  function FileDrop(p) {
+    var s = R.useState(false), over = s[0], set = s[1], take = function (list) { var f = Array.prototype.slice.call(list || []); if (f.length && p.onFiles) p.onFiles(p.multiple ? f : f.slice(0, 1)) }
+    return h('label', { className: 'ss-drop', 'data-over': over ? '' : undefined, onDragOver: function (e) { e.preventDefault(); set(true) }, onDragLeave: function () { set(false) }, onDrop: function (e) { e.preventDefault(); set(false); if (!p.disabled) take(e.dataTransfer.files) } },
+      h(Icon, { name: 'upload', size: 24 }), h('span', null, p.children || 'Drop a file here, or choose one'), p.hint && h('span', { className: 'ss-hint' }, p.hint),
+      h('input', { type: 'file', className: 'ss-sr', accept: p.accept, multiple: p.multiple, disabled: p.disabled, onChange: function (e) { take(e.target.files); e.target.value = '' } }))
+  }
+
+  function Steps(p) { return h('ol', { className: 'ss-steps', 'aria-label': p.label }, p.steps.map(function (s, i) { return h('li', { key: s, 'data-done': i < p.current ? '' : undefined, 'aria-current': i === p.current ? 'step' : undefined }, s, i < p.current && h('span', { className: 'ss-sr' }, ', done')) })) }
+  function Toolbar(p) { return h('div', { className: 'ss-toolbar', role: 'group', 'aria-label': p.label }, p.children, p.end && h('div', { className: 'end' }, p.end)) }
+  function Breadcrumbs(p) { return h('nav', { 'aria-label': 'Breadcrumbs' }, h('ol', { className: 'ss-crumbs' }, p.items.map(function (i) { return h('li', { key: i.label }, i.href ? h('a', { href: i.href }, i.label) : h('span', { 'aria-current': 'page' }, i.label)) }))) }
+  function Skeleton(p) { return h('span', { className: 'ss-skeleton', 'aria-hidden': true, style: { width: p.width, height: p.height } }) }
+  function Tooltip(p) { var id = R.useId(); return h('span', { className: 'ss-tooltip', 'aria-describedby': id }, p.children, h('span', { role: 'tooltip', id: id }, p.text)) }
+
+  /* Notes that queue at the bottom and leave by themselves. An error stays until it is closed. */
+  var queue = [], heard = [], count = 0
+  var tell = function () { queue = queue.slice(); heard.forEach(function (f) { f(queue) }) }
+  function dismiss(id) { queue = queue.filter(function (n) { return n.id !== id }); tell() }
+  function notify(text, o) {
+    o = o || {}
+    var n = { id: ++count, text: text, tone: o.tone, onUndo: o.onUndo }
+    queue = queue.slice(-2).concat(n); tell()
+    if (o.tone !== 'bad') setTimeout(function () { dismiss(n.id) }, o.ms || (o.onUndo ? 8000 : 4000))
+    return n.id
+  }
+  function Notes() {
+    var s = R.useState(queue)
+    R.useEffect(function () { heard.push(s[1]); s[1](queue); return function () { heard = heard.filter(function (f) { return f !== s[1] }) } }, [])
+    return h('div', { className: 'ss-notes' }, s[0].map(function (n) {
+      return h('div', { key: n.id, className: 'ss-note', role: n.tone === 'bad' ? 'alert' : 'status' }, n.tone && h(Icon, { name: TONE_ICON[n.tone] }), h('span', null, n.text),
+        n.onUndo && h('button', { type: 'button', onClick: function () { dismiss(n.id); n.onUndo() } }, 'Undo'), n.tone === 'bad' && h('button', { type: 'button', onClick: function () { dismiss(n.id) } }, 'Close'))
     }))
   }
 
-  window.Stylesheet = { Icon: Icon, Button: Button, IconButton: IconButton, Confirm: Confirm, Segmented: Segmented, Chip: Chip, Field: Field, Checkbox: Checkbox, AppShell: AppShell, PageHeader: PageHeader, Panel: Panel, Tabs: Tabs, DataTable: DataTable, RowList: RowList, KeyValue: KeyValue, Stat: Stat, Meter: Meter, Choice: Choice, Key: Key, ActionBar: ActionBar, SplitBar: SplitBar, Ring: Ring, BarChart: BarChart, LineChart: LineChart, Tag: Tag, Banner: Banner, Note: Note, Dialog: Dialog, EmptyState: EmptyState, Switch: Switch, Sheet: Sheet, Well: Well, Dot: Dot, Progress: Progress, ThreeStyles: ThreeStyles, iconNames: Object.keys(ICONS) }
+  /* Shows one example in light and dark, each in its own accent. Used by the previews. */
+  function BothModes(p) {
+    return h('div', { style: { display: 'grid', gridTemplateColumns: p.stacked ? 'minmax(0,1fr)' : 'repeat(auto-fit,minmax(min(340px,100%),1fr))' } }, [['light', 'blue'], ['dark', 'coral']].map(function (x) {
+      return h('div', { key: x[0], 'data-theme': x[0], 'data-accent': p.accent || x[1], 'data-density': p.density, style: { padding: 24, minWidth: 0 } }, h(p.example))
+    }))
+  }
+
+  window.Stylesheet = { Icon: Icon, Button: Button, IconButton: IconButton, Confirm: Confirm, Segmented: Segmented, Chip: Chip, Field: Field, Checkbox: Checkbox, AppShell: AppShell, PageHeader: PageHeader, Panel: Panel, Tabs: Tabs, DataTable: DataTable, RowList: RowList, KeyValue: KeyValue, Stat: Stat, Meter: Meter, Choice: Choice, Key: Key, ActionBar: ActionBar, SplitBar: SplitBar, Ring: Ring, BarChart: BarChart, LineChart: LineChart, Tag: Tag, Banner: Banner, Note: Note, Dialog: Dialog, EmptyState: EmptyState, Switch: Switch, Sheet: Sheet, Well: Well, Dot: Dot, Progress: Progress, Hero: Hero, NavBar: NavBar, BottomBar: BottomBar, Popover: Popover, Menu: Menu, Combobox: Combobox, CommandPalette: CommandPalette, FileDrop: FileDrop, Steps: Steps, Toolbar: Toolbar, Breadcrumbs: Breadcrumbs, Skeleton: Skeleton, Tooltip: Tooltip, Notes: Notes, notify: notify, dismiss: dismiss, BothModes: BothModes, iconNames: Object.keys(ICONS) }
 })()

@@ -76,3 +76,36 @@ export declare function Sheet(props: SheetProps): React.ReactElement
 export declare function Well(props: WellProps): React.ReactElement
 export declare function Dot(props: DotProps): React.ReactElement
 export declare function Progress(props: ProgressProps): React.ReactElement
+
+export interface NavLink { label: string; href: string; icon?: IconName; count?: number; current?: boolean }
+export interface HeroProps { label: string; value: Node; note?: Node; tag?: Node; children?: Node }
+export interface NavBarProps { name: string; logo?: Node; home?: string; nav: NavLink[]; children?: Node }
+export interface BottomBarProps { nav: NavLink[] }
+export interface PopoverProps { label: string; icon?: IconName; variant?: ButtonProps['variant']; size?: ButtonProps['size']; end?: boolean; children?: Node }
+export interface MenuItem { label: string; icon?: IconName; sub?: string; tone?: 'bad'; disabled?: boolean; onSelect?: () => void }
+export interface MenuProps { label: string; icon?: IconName; iconOnly?: boolean; variant?: ButtonProps['variant']; size?: ButtonProps['size']; end?: boolean; items: MenuItem[] }
+export interface ComboboxProps { label: string; options: (string | { value: string; label: string; sub?: string })[]; value?: string; onChange?: (value: string) => void; placeholder?: string; hint?: string; max?: number; disabled?: boolean }
+export interface PaletteItem { label: string; group?: string; icon?: IconName; sub?: string; onSelect?: () => void }
+export interface CommandPaletteProps { open?: boolean; onClose?: () => void; items: PaletteItem[]; label?: string; placeholder?: string; max?: number; still?: boolean }
+export interface FileDropProps { onFiles?: (files: File[]) => void; accept?: string; multiple?: boolean; disabled?: boolean; hint?: string; children?: Node }
+export interface StepsProps { label: string; steps: string[]; current: number }
+export interface ToolbarProps { label?: string; end?: Node; children?: Node }
+export interface BreadcrumbsProps { items: { label: string; href?: string }[] }
+export interface SkeletonProps { width?: number | string; height?: number | string }
+export interface TooltipProps { text: string; children: Node }
+export declare function Hero(props: HeroProps): React.ReactElement
+export declare function NavBar(props: NavBarProps): React.ReactElement
+export declare function BottomBar(props: BottomBarProps): React.ReactElement
+export declare function Popover(props: PopoverProps): React.ReactElement
+export declare function Menu(props: MenuProps): React.ReactElement
+export declare function Combobox(props: ComboboxProps): React.ReactElement
+export declare function CommandPalette(props: CommandPaletteProps): React.ReactElement
+export declare function FileDrop(props: FileDropProps): React.ReactElement
+export declare function Steps(props: StepsProps): React.ReactElement
+export declare function Toolbar(props: ToolbarProps): React.ReactElement
+export declare function Breadcrumbs(props: BreadcrumbsProps): React.ReactElement
+export declare function Skeleton(props: SkeletonProps): React.ReactElement
+export declare function Tooltip(props: TooltipProps): React.ReactElement
+export declare function Notes(): React.ReactElement
+export declare function notify(text: string, options?: { tone?: Tone; onUndo?: () => void; ms?: number }): number
+export declare function dismiss(id: number): void

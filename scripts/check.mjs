@@ -13,12 +13,16 @@ for (const t of themes) {
   const on = (text, grounds, min = 4.5) => grounds.forEach((g) => need(v(text), v(g), min, `${text} on ${g}`))
   for (const n of ['ink', 'ink-2', 'muted']) on(n, ['page', 'surface', 'sunken'])
   for (const s of ['good', 'warn', 'bad', 'info']) { on(`${s}-ink`, ['page', 'surface', `${s}-soft`]); on('ink', [`${s}-soft`]) }
-  on('surface', ['bad-ink']); on('page', ['ink'])
+  on('surface', ['bad-ink', 'ink']); on('ink-2', ['surface']); need(v('ink'), mix(v('ink'), v('surface'), 0.09), 4.5, 'ink on a raised button')
   on('line-strong', ['page', 'surface', 'sunken'], 3)
   Object.keys(value).filter((n) => n.startsWith('data-')).forEach((n) => on(n, ['surface'], 3))
   for (const a of ['', ...accents.map((x) => `-${x}`)]) {
     on(`on-accent${a}`, [`accent${a}`]); on(`accent-ink${a}`, ['page', 'surface', 'sunken'])
     need(v(`accent-ink${a}`), mix(v(`accent-ink${a}`), v('surface'), 0.12), 4.5, `accent-ink${a} on its soft`)
+    const ground = mix(v(`accent-ink${a}`), v('page'), 0.04) // the tinted page
+    for (const n of ['ink', 'ink-2', 'muted', `accent-ink${a}`, 'good-ink', 'warn-ink', 'bad-ink', 'info-ink']) need(v(n), ground, 4.5, `${n} on the ${a || '-blue'} page`)
+    need(v('line-strong'), ground, 3, `line-strong on the ${a || '-blue'} page`)
+    if (a) { on(`on-hero${a}`, [`hero${a}`]); need(mix(v(`on-hero${a}`), v(`hero${a}`), 0.84), v(`hero${a}`), 4.5, `hero note${a}`) }
   }
 }
 console.log(`${pairs} pairs checked, ${misses.length} below the floor`)

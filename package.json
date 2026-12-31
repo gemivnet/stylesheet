@@ -1,21 +1,62 @@
 {
   "name": "stylesheet",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "One design system in three styles, for small self-hosted apps.",
+  "description": "One design system and component library for small self-hosted apps.",
   "license": "AGPL-3.0-only",
   "repository": "github:gemivnet/stylesheet",
   "type": "module",
-  "sideEffects": ["*.css", "./dist/stylesheet.js"],
+  "sideEffects": [
+    "*.css",
+    "./dist/stylesheet.js"
+  ],
   "exports": {
     "./stylesheet.css": "./dist/stylesheet.css",
     "./tokens.css": "./dist/tokens.css",
     "./tokens.json": "./tokens.json",
     "./browser": "./dist/stylesheet.js",
-    "./react": { "types": "./src/index.d.ts", "default": "./dist/react.mjs" }
+    "./react": {
+      "types": "./src/index.d.ts",
+      "default": "./dist/react.mjs"
+    },
+    "./svelte": {
+      "types": "./src/svelte/index.d.ts",
+      "svelte": "./src/svelte/index.js",
+      "default": "./src/svelte/index.js"
+    }
   },
-  "files": ["dist", "src/index.d.ts", "tokens.json", "icons"],
-  "peerDependencies": { "react": ">=18" },
-  "peerDependenciesMeta": { "react": { "optional": true } },
-  "scripts": { "build": "node scripts/build.mjs", "check": "node scripts/check.mjs" }
+  "files": [
+    "dist",
+    "src/index.d.ts",
+    "src/svelte",
+    "src/chart.mjs",
+    "icons",
+    "tokens.json"
+  ],
+  "peerDependencies": {
+    "react": ">=18",
+    "svelte": ">=5"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "svelte": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "gallery": "node scripts/gallery.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "svelte": "^5.64.0",
+    "typescript": "^7.1.2"
+  }
 }

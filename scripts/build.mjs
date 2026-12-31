@@ -7,20 +7,21 @@ const line = (t, sel, indent = '') => `${indent}${sel} { ${[...tokens.color.toke
 const flat = ['spacing', 'radius', 'size', 'breakpoint'].flatMap((k) => tokens[k].tokens)
 const shared = `:root { ${flat.map((c) => `--${c.name}: ${c.value};`).join(' ')} ${Object.entries(tokens.type.families).map(([k, v]) => `--font-${k}: ${v};`).join(' ')} }\n`
 const type = tokens.type.groups.flatMap((g) => g.styles.map((s) => `.${s.name} { font: ${s.fontWeight} ${s.fontSize}/${s.lineHeight} var(--font-${g.family}); letter-spacing: ${s.letterSpacing ?? 'normal'}; }\n`)).join('')
-const styles = [...new Set(themes.map((t) => t.split('-')[0]))]
-
 const css = [
   `/* Stylesheet ${JSON.parse(read('package.json')).version}: generated from tokens.json by scripts/build.mjs. Do not edit. */\n`, shared,
-  '/* data-theme="paper" follows the device; "paper-light" or "paper-dark" fixes it. No data-theme means paper. */\n',
-  ...styles.map((s) => line(`${s}-light`, `${s === 'paper' ? ':root, ' : ''}[data-theme="${s}"], [data-theme="${s}-light"]`)),
-  '@media (prefers-color-scheme: dark) {\n', ...styles.map((s) => line(`${s}-dark`, `${s === 'paper' ? ':root:not([data-theme]), ' : ''}[data-theme="${s}"]`, '  ')), '}\n',
-  ...styles.map((s) => line(`${s}-dark`, `[data-theme="${s}-dark"]`)), type,
+  '/* No data-theme follows the device; "light" or "dark" fixes it. */\n',
+  line('light', ':root, [data-theme="light"]'),
+  '@media (prefers-color-scheme: dark) {\n', line('dark', ':root:not([data-theme])', '  '), '}\n',
+  line('dark', '[data-theme="dark"]'), type,
 ].join('')
 
-const accentCss = accents.map((a) => `[data-accent="${a}"] { --accent: var(--accent-${a}); --on-accent: var(--on-accent-${a}); --accent-ink: var(--accent-ink-${a}); --accent-soft: color-mix(in srgb, var(--accent-ink-${a}) 12%, var(--surface)); }\n`).join('')
+// Mixed colors are declared where the accent is, so they follow both. check.mjs tests the same mixes.
+const mixes = '--accent-soft: color-mix(in srgb, var(--accent-ink) 12%, var(--surface)); --ground: color-mix(in srgb, var(--accent-ink) 4%, var(--page)); --hero-soft: color-mix(in srgb, var(--on-hero) 84%, var(--hero)); --raised: var(--surface);'
+const accentCss = `:root, [data-theme], [data-accent] { --hero: var(--hero-blue); --on-hero: var(--on-hero-blue); ${mixes} }\n` + accents.map((a) => `[data-accent="${a}"] { --accent: var(--accent-${a}); --on-accent: var(--on-accent-${a}); --accent-ink: var(--accent-ink-${a}); --hero: var(--hero-${a}); --on-hero: var(--on-hero-${a}); }\n`).join('') + `[data-theme="dark"] { --raised: color-mix(in srgb, var(--ink) 9%, var(--surface)); }\n@media (prefers-color-scheme: dark) { :root:not([data-theme]) { --raised: color-mix(in srgb, var(--ink) 9%, var(--surface)); } }\n`
 const sheet = read('src/sheet.css').replace(/(\/\* accents:start[^\n]*\n)[\s\S]*?(\/\* accents:end \*\/)/, `$1${accentCss}$2`)
 const icons = JSON.parse(read('icons/icons.json'))
-const js = read('src/sheet.js').replace(/\{\} \/\* icons[^*]*\*\//, JSON.stringify(icons))
+const shape = read('src/chart.mjs').replace(/export .*\n$/, '')
+const js = read('src/sheet.js').replace('/* chart shape (written by scripts/build.mjs) */', () => shape).replace(/\{\} \/\* icons[^*]*\*\//, JSON.stringify(icons))
 
 const meta = JSON.parse(read('components/components.json'))
 const names = meta.map((c) => c.name)
@@ -28,7 +29,7 @@ write('dist/tokens.css', css)
 write('dist/components.css', sheet)
 write('dist/stylesheet.css', css + sheet)
 write('dist/stylesheet.js', js)
-write('dist/react.mjs', `import * as React from 'react'\nconst window = { React };\n${js}\nexport const { ${names.join(', ')} } = window.Stylesheet\n`)
+write('dist/react.mjs', `import * as React from 'react'\nconst window = { React };\n${js}\nexport const { ${[...names, 'notify', 'dismiss'].join(', ')} } = window.Stylesheet\n`)
 for (const [n, d] of Object.entries(icons)) write(`icons/${n}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7a7a74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>\n`)
 
 // The design system page
@@ -58,7 +59,7 @@ var S = window.Stylesheet, h = React.createElement, useState = React.useState;
 function Example() {
 ${body}
 }
-ReactDOM.createRoot(document.getElementById('root')).render(h(S.ThreeStyles, { example: Example${c.stacked ? ', stacked: true' : ''} }));
+ReactDOM.createRoot(document.getElementById('root')).render(h(S.BothModes, { example: Example${c.stacked ? ', stacked: true' : ''} }));
 </script>
 </body>
 </html>

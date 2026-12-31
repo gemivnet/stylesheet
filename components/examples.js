@@ -116,3 +116,46 @@ return h(S.Panel, { title: 'Import' }, h(S.Well, null, '3 rows had no date and w
 // Sheet
 return h(S.Sheet, { still: true, title: 'Lake weekend' }, h(S.RowList, { rows: [{ label: 'Arrive', value: 'Friday' }, { label: 'Leave', value: 'Sunday' }] }))
 // end
+// Hero
+return h(S.Hero, { label: 'Left this month', value: '$216', note: 'of $500, nine days to go', tag: h(S.Tag, null, 'On track') }, h(S.LineChart, { label: 'Spent so far', height: 140, labels: ['1', '5', '9', '13', '17', '21'], series: [{ label: 'Spent', values: [10, 60, 90, 160, 210, 284] }] }))
+// end
+// NavBar
+return h(S.NavBar, { name: 'Household', home: '#', nav: [{ label: 'Today', href: '#', current: true }, { label: 'Plan', href: '#p' }, { label: 'Tasks', href: '#t', count: 6 }] }, h(S.Button, { variant: 'primary' }, 'Add'))
+// end
+// BottomBar
+return h(S.BottomBar, { nav: [{ label: 'Today', href: '#', icon: 'home', current: true }, { label: 'Food', href: '#f', icon: 'food' }, { label: 'Weight', href: '#w', icon: 'weight' }, { label: 'More', href: '#m', icon: 'more' }] })
+// end
+// Popover
+return h(S.Popover, { label: 'Columns', icon: 'gear' }, h('div', { className: 'ss-stack' }, h(S.Checkbox, { defaultChecked: true }, 'Started'), h(S.Checkbox, null, 'Area')))
+// end
+// Menu
+return h(S.Menu, { label: 'More', items: [{ label: 'Rename', icon: 'edit' }, { label: 'Copy link', icon: 'copy' }, { label: 'Delete', icon: 'trash', tone: 'bad' }] })
+// end
+// Combobox
+var s = useState('b')
+return h(S.Combobox, { label: 'Person', value: s[0], onChange: s[1], options: [{ value: 'a', label: 'Ada Kovács', sub: '1884' }, { value: 'b', label: 'Béla Nagy', sub: '1910' }, { value: 'c', label: 'Clara Wood', sub: '1931' }] })
+// end
+// CommandPalette
+return h(S.CommandPalette, { still: true, open: true, items: [{ group: 'Pages', label: 'Today', icon: 'home' }, { group: 'Pages', label: 'Settings', icon: 'gear' }, { group: 'Actions', label: 'Add a purchase', icon: 'plus', sub: 'A' }] })
+// end
+// FileDrop
+return h(S.FileDrop, { hint: 'PDF or JPEG, up to 20 MB' })
+// end
+// Steps
+return h(S.Steps, { label: 'Import', steps: ['Choose', 'Check', 'Import'], current: 1 })
+// end
+// Toolbar
+return h(S.Toolbar, { label: 'Filters', end: h(S.Button, null, 'Export') }, h('input', { className: 'ss-input', placeholder: 'Find', 'aria-label': 'Find' }), h(S.Chip, { on: true }, 'Letters'))
+// end
+// Breadcrumbs
+return h(S.Breadcrumbs, { items: [{ label: 'Sources', href: '#' }, { label: 'Letters', href: '#l' }, { label: 'March 1931' }] })
+// end
+// Skeleton
+return h('div', { className: 'ss-stack' }, h(S.Skeleton, { width: '40%', height: 20 }), h(S.Skeleton, null), h(S.Skeleton, { width: '80%' }))
+// end
+// Tooltip
+return h('div', { style: { paddingTop: 34 } }, h(S.Tooltip, { text: 'Copied from the log' }, h(S.Button, null, 'Source')))
+// end
+// Notes
+return h(S.Button, { onClick: function () { S.notify('Contact deleted.', { onUndo: function () {} }) } }, 'Delete a contact')
+// end
