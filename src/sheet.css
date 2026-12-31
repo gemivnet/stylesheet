@@ -12,7 +12,7 @@
   --r-control: var(--radius-lg); --r-field: var(--radius-lg); --r-card: var(--radius-xl);
   --h-control: var(--control-lg); --px-control: 20px; --p-card: 20px; --gap-card: 14px; --w-strong: 650;
 }
-:root:not([data-theme]) { color-scheme: light dark; }
+:root:where(:not([data-theme])) { color-scheme: light dark; }
 [data-theme="light"] { color-scheme: light; }
 [data-theme="dark"] { color-scheme: dark; }
 
