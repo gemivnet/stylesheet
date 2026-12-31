@@ -34,7 +34,7 @@ React 18 or newer.
 </script>
 ```
 
-Svelte 5. Same names and props as React; anything that takes a node takes a string or a snippet.
+Svelte 5.29 or newer. Same names and props as React; anything that takes a node takes a string or a snippet, and values take `bind:` (`bind:value`, `bind:checked`, `bind:open`).
 
 ## HTML from a server
 
