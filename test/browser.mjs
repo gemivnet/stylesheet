@@ -70,6 +70,12 @@ async function run(kind, code) {
     is('controls in a hero can be read', colors.length === 7 && colors.every((r) => r >= 4.5))
     await btn('Hero menu').click(); is('a menu out of a hero has the page colors', await openBox.evaluate((el) => getComputedStyle(el).backgroundColor === getComputedStyle(document.querySelector('.ss-bar')).backgroundColor)); await key('Escape')
   })
+  await step('confirm', async () => {
+    const said = () => page.evaluate(() => document.activeElement.textContent)
+    await btn('Remove').focus(); await key('Enter'); await rest(); is('the question takes the focus, on Cancel', [await said(), await page.getByRole('group', { name: 'Delete it?' }).count()], ['Cancel', 1])
+    await key('Enter'); await rest(); is('Cancel gives it back', await said(), 'Remove')
+    await key('Enter'); await rest(); await btn('Yes').click(); await rest(); is('and only Yes does it', [(await text('log')).includes('gone'), await said()], [true, 'Remove'])
+  })
   await step('menu bar', async () => {
     for (const width of [830, 900, 1000]) { await page.setViewportSize({ width, height: 700 }); is(`seven links clear the button at ${width}`, await page.evaluate(() => document.querySelector('.ss-bar-links').getBoundingClientRect().right <= document.getElementById('barbtn').getBoundingClientRect().left) && !(await sideways())) }
     await page.getByRole('navigation', { name: 'Main' }).first().getByRole('link', { name: 'Section Two' }).click(); is('onSelect instead of following the link', [await text('nav'), page.url().includes('#')], ['Section Two', false])

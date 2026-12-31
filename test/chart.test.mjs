@@ -41,6 +41,11 @@ test('an error note is not pushed out', () => {
   list = [1, 2, 3].reduce((l, id) => addNote(l, { id, tone: 'bad' }), [])
   assert.deepEqual(addNote(list, { id: 4 }).map((n) => n.id), [1, 2, 3, 4])
 })
+test('the same note again replaces the first', () => {
+  const list = ['a', 'b', 'a'].reduce((l, text, id) => addNote(l, { id, text, tone: 'bad' }), [])
+  assert.deepEqual(list.map((n) => n.id), [1, 2])
+  assert.equal(addNote([{ id: 1, text: 'Gone', onUndo() {} }], { id: 2, text: 'Gone', onUndo() {} }).length, 2)
+})
 test('rows that share an id get their own keys', () => assert.equal(new Set(rowKeys([{ id: 1 }, { id: 1 }, {}, { id: 1 }])).size, 4))
 test('dropped files follow accept', () => {
   const f = { name: 'Scan.PDF', type: 'application/pdf' }

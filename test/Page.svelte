@@ -16,6 +16,7 @@
 <div id="table" style="height:120px;overflow:auto"><S.DataTable columns={[{ key: 'id', label: 'Id' }, { key: 'menu', label: 'Menu', sort: false, render: rowMenu }]} rows={[{ id: 1 }, { id: 1 }, { id: 2 }]} /></div>
 <div style="text-align:right"><S.Popover label="Edge"><p style="width:300px">Wide words</p><S.Combobox label="Inner" options={people} value="p1" /></S.Popover></div>
 <S.Tooltip text="A long enough explanation to reach past the edge of a narrow screen"><button id="tipped">Tip</button></S.Tooltip>
+<div id="confirmbox"><S.Confirm question="Delete it?" action="Yes" onConfirm={() => say('gone')}>Remove</S.Confirm></div>
 <button id="opendlg" onclick={() => (dlg = true)}>dlg</button><button id="openpal" onclick={() => (pal = true)}>pal</button><button id="opensheet" onclick={() => (sheet = true)}>sheet</button>
 {#if mounted}<S.Dialog title="Ask" bind:open={dlg} onClose={() => say('dlgclosed')} closeOutside><S.Menu label="In dialog" {items} /><S.Combobox label="Who" options={people} bind:value={person} /><button id="unmount" onclick={() => (mounted = false)}>unmount</button><button id="err" onclick={() => S.notify('Broken', { tone: 'bad' })}>err</button></S.Dialog>{/if}
 <S.CommandPalette bind:open={pal} items={[{ label: 'Go to tip', onSelect: () => document.getElementById('tipped').focus() }]} />

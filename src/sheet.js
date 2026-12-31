@@ -28,9 +28,10 @@
   }
 
   function Confirm(p) {
-    var s = R.useState(!!p.defaultAsking), asking = s[0], set = s[1]
-    if (!asking) return h(Button, { variant: 'danger', className: p.icon && !p.children ? 'ss-btn-icon' : undefined, size: p.size, icon: p.icon, disabled: p.disabled, 'aria-label': p.label, onClick: function () { set(true) } }, p.children)
-    return h('span', { className: 'ss-confirm', role: 'group' }, h('span', null, p.question),
+    var s = R.useState(!!p.defaultAsking), asking = s[0], set = s[1], id = R.useId(), was = R.useRef(asking)
+    R.useEffect(function () { if (was.current !== asking) { was.current = asking; askFocus(id, asking) } }, [asking])
+    if (!asking) return h(Button, { id: id, variant: 'danger', className: p.icon && !p.children ? 'ss-btn-icon' : undefined, size: p.size, icon: p.icon, disabled: p.disabled, 'aria-label': p.label, onClick: function () { set(true) } }, p.children)
+    return h('span', { className: 'ss-confirm', role: 'group', id: id, 'aria-labelledby': id + 'q' }, h('span', { id: id + 'q' }, p.question),
       h(Button, { variant: 'delete', size: p.size, onClick: function () { set(false); if (p.onConfirm) p.onConfirm() } }, p.action),
       h(Button, { size: p.size, onClick: function () { set(false) } }, 'Cancel'))
   }

@@ -64,15 +64,20 @@ function tipOff(root) {
   if (t.showPopover && t.matches(':popover-open')) t.hidePopover()
   t.removeAttribute('popover'); t.style.cssText = ''
 }
-/* Adds a note. Three at most, but an error is never pushed out by another note. */
+/* Adds a note. The same words again replace the note that said them. Three at most, but an error is never pushed out by another note. */
 function addNote(list, note) {
-  list = list.concat(note)
+  list = list.filter(function (n) { return typeof n.text !== 'string' || n.text !== note.text || n.tone !== note.tone || n.onUndo || note.onUndo }).concat(note)
   while (list.length > 3) {
     var i = list.findIndex(function (n) { return n.tone !== 'bad' })
     if (i < 0 || i === list.length - 1) break
     list.splice(i, 1)
   }
   return list
+}
+/* Confirm: the question takes the focus, on Cancel; the answer gives it back, unless the answer moved it on. */
+function askFocus(id, asking) {
+  var el = document.getElementById(id), at = document.activeElement
+  if (el && (!at || at === document.body)) (asking ? el.lastElementChild : el).focus()
 }
 /* Puts the notes over everything. While a modal dialog is open they live inside it: the rest of the page takes no press. */
 function liftNotes(el, home, newest) {
@@ -131,9 +136,10 @@ function accepts(file, accept) {
   }
 
   function Confirm(p) {
-    var s = R.useState(!!p.defaultAsking), asking = s[0], set = s[1]
-    if (!asking) return h(Button, { variant: 'danger', className: p.icon && !p.children ? 'ss-btn-icon' : undefined, size: p.size, icon: p.icon, disabled: p.disabled, 'aria-label': p.label, onClick: function () { set(true) } }, p.children)
-    return h('span', { className: 'ss-confirm', role: 'group' }, h('span', null, p.question),
+    var s = R.useState(!!p.defaultAsking), asking = s[0], set = s[1], id = R.useId(), was = R.useRef(asking)
+    R.useEffect(function () { if (was.current !== asking) { was.current = asking; askFocus(id, asking) } }, [asking])
+    if (!asking) return h(Button, { id: id, variant: 'danger', className: p.icon && !p.children ? 'ss-btn-icon' : undefined, size: p.size, icon: p.icon, disabled: p.disabled, 'aria-label': p.label, onClick: function () { set(true) } }, p.children)
+    return h('span', { className: 'ss-confirm', role: 'group', id: id, 'aria-labelledby': id + 'q' }, h('span', { id: id + 'q' }, p.question),
       h(Button, { variant: 'delete', size: p.size, onClick: function () { set(false); if (p.onConfirm) p.onConfirm() } }, p.action),
       h(Button, { size: p.size, onClick: function () { set(false) } }, 'Cancel'))
   }
