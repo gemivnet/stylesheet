@@ -1,6 +1,6 @@
 <script>
   import Links from './Links.svelte'
-  let { nav } = $props()
+  let { nav, onSelect } = $props()
 </script>
 
-<nav class="ss-bottombar" aria-label="Main"><Links {nav} icons /></nav>
+<nav class="ss-bottombar" aria-label="Main"><Links {nav} {onSelect} icons /></nav>

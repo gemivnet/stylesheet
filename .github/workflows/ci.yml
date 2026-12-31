@@ -18,5 +18,6 @@ jobs:
       - run: npm run build
       - run: npm run gallery
       - run: npm test
+      - run: npm run test:browser
       - name: dist and gallery are up to date
         run: git diff --exit-code

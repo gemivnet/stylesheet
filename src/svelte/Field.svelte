@@ -2,13 +2,13 @@
   import Icon from './Icon.svelte'
   import Slot from './Slot.svelte'
   import { cx, opt } from './util.js'
-  let { label, hint, error, prefix, suffix, options, multiline, compact, defaultValue, value = $bindable(), ...rest } = $props()
+  let { label, hint, error, prefix, suffix, options, multiline, compact, defaultValue, value = $bindable(), class: klass, className, ...rest } = $props()
   const uid = $props.id()
   const id = uid + '_' // so 's1' + row 1 cannot collide with component 's11'
   let attrs = $derived({
     ...rest,
     id,
-    class: cx('ss-input', compact && 'ss-input-sm'),
+    class: cx('ss-input', compact && 'ss-input-sm', className, klass),
     ...(error ? { 'aria-invalid': true } : {}),
     ...(error || hint ? { 'aria-describedby': id + 'd' } : {}),
   })
@@ -26,6 +26,6 @@
   }
 </script>
 
-{#snippet control()}{#if options}<select {...attrs} bind:value>{#each options.map(opt) as o (o.value)}<option value={o.value}>{o.label}</option>{/each}</select>{:else if multiline}<textarea {...attrs} bind:value {@attach remember}></textarea>{:else}<input {...attrs} bind:value {@attach remember} />{/if}{/snippet}
+{#snippet control()}{#if options}<select {...attrs} bind:value>{#each options.map(opt) as o}<option value={o.value}>{o.label}</option>{/each}</select>{:else if multiline}<textarea {...attrs} bind:value {@attach remember}></textarea>{:else}<input {...attrs} bind:value {@attach remember} />{/if}{/snippet}
 
 <div class="ss-field"><label class="ss-label" for={id}>{label}</label>{#if prefix || suffix}<span class="ss-unit"><Slot x={prefix} />{@render control()}<Slot x={suffix} /></span>{:else}{@render control()}{/if}{#if error}<p class="ss-error" id={id + 'd'} role="alert"><Icon name="info" size={15} /><span>{error}</span></p>{:else if hint}<p class="ss-hint" id={id + 'd'}>{hint}</p>{/if}</div>

@@ -11,8 +11,14 @@
     "./dist/stylesheet.js"
   ],
   "exports": {
-    "./stylesheet.css": "./dist/stylesheet.css",
-    "./tokens.css": "./dist/tokens.css",
+    "./stylesheet.css": {
+      "types": "./src/css.d.ts",
+      "default": "./dist/stylesheet.css"
+    },
+    "./tokens.css": {
+      "types": "./src/css.d.ts",
+      "default": "./dist/tokens.css"
+    },
     "./tokens.json": "./tokens.json",
     "./browser": "./dist/stylesheet.js",
     "./react": {
@@ -30,6 +36,8 @@
     "src/index.d.ts",
     "src/svelte",
     "src/chart.mjs",
+    "src/behavior.mjs",
+    "src/css.d.ts",
     "icons",
     "tokens.json"
   ],
@@ -49,11 +57,13 @@
     "build": "node scripts/build.mjs",
     "check": "node scripts/check.mjs",
     "gallery": "node scripts/gallery.mjs",
-    "test": "node --test test/*.test.mjs"
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "node test/browser.mjs"
   },
   "devDependencies": {
     "@types/react": "^19.3.4",
     "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "svelte": "^5.64.0",

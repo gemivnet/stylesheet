@@ -1,7 +1,7 @@
 // tokens.json + src/ + components/ -> dist/ (what apps install) and out/project/ (the design system page's files).
 import fs from 'node:fs'
 import path from 'node:path'
-import { root, read, write, tokens, themes, accents } from './lib.mjs'
+import { root, read, write, tokens, themes, accents, reactSource } from './lib.mjs'
 
 const line = (t, sel, indent = '') => `${indent}${sel} { ${[...tokens.color.tokens, ...tokens.shadow.tokens].map((c) => `--${c.name}: ${c.value[t]};`).join(' ')} }\n`
 const flat = ['spacing', 'radius', 'size', 'breakpoint'].flatMap((k) => tokens[k].tokens)
@@ -16,12 +16,14 @@ const css = [
 ].join('')
 
 // Mixed colors are declared where the accent is, so they follow both. check.mjs tests the same mixes.
-const mixes = '--accent-soft: color-mix(in srgb, var(--accent-ink) 12%, var(--surface)); --ground: color-mix(in srgb, var(--accent-ink) 2.5%, var(--page)); --hero-soft: color-mix(in srgb, var(--on-hero) 84%, var(--hero)); --raised: var(--surface);'
-const accentCss = `:root, [data-theme], [data-accent] { --hero: var(--hero-blue); --on-hero: var(--on-hero-blue); ${mixes} }\n` + accents.map((a) => `[data-accent="${a}"] { --accent: var(--accent-${a}); --on-accent: var(--on-accent-${a}); --accent-ink: var(--accent-ink-${a}); --hero: var(--hero-${a}); --on-hero: var(--on-hero-${a}); }\n`).join('') + `[data-theme="dark"] { --raised: color-mix(in srgb, var(--ink) 9%, var(--surface)); }\n@media (prefers-color-scheme: dark) { :root:where(:not([data-theme])) { --raised: color-mix(in srgb, var(--ink) 9%, var(--surface)); } }\n`
+const mixes = '--accent-soft: color-mix(in srgb, var(--accent-ink) 12%, var(--surface)); --ground: color-mix(in srgb, var(--accent-ink) 2.5%, var(--page)); --hero-soft: color-mix(in srgb, var(--on-hero) 84%, var(--hero));'
+// A Hero changes these for what is in it. --at-* keeps the page's own, for a menu that opens out of the Hero.
+const kept = ['ink', 'ink-2', 'muted', 'line', 'line-strong', 'accent', 'on-accent', 'accent-ink', 'accent-soft', 'sunken', 'surface', 'raised']
+const keep = kept.map((n) => `--at-${n}: var(--${n});`).join(' ')
+const accentCss = `:root, [data-theme] { --raised: var(--surface); }\n:root, [data-theme], [data-accent] { --hero: var(--hero-blue); --on-hero: var(--on-hero-blue); ${mixes} ${keep} }\n` + accents.map((a) => `[data-accent="${a}"] { --accent: var(--accent-${a}); --on-accent: var(--on-accent-${a}); --accent-ink: var(--accent-ink-${a}); --hero: var(--hero-${a}); --on-hero: var(--on-hero-${a}); }\n`).join('') + `[data-theme="dark"] { --raised: color-mix(in srgb, var(--ink) 9%, var(--surface)); }\n@media (prefers-color-scheme: dark) { :root:where(:not([data-theme])) { --raised: color-mix(in srgb, var(--ink) 9%, var(--surface)); } }\n`
 const sheet = read('src/sheet.css').replace(/(\/\* accents:start[^\n]*\n)[\s\S]*?(\/\* accents:end \*\/)/, `$1${accentCss}$2`)
 const icons = JSON.parse(read('icons/icons.json'))
-const shape = read('src/chart.mjs').replace(/export .*\n$/, '')
-const js = read('src/sheet.js').replace('/* chart shape (written by scripts/build.mjs) */', () => shape).replace(/\{\} \/\* icons[^*]*\*\//, JSON.stringify(icons))
+const js = reactSource()
 
 const meta = JSON.parse(read('components/components.json'))
 const names = meta.map((c) => c.name)
@@ -29,7 +31,7 @@ write('dist/tokens.css', css)
 write('dist/components.css', sheet)
 write('dist/stylesheet.css', css + sheet)
 write('dist/stylesheet.js', js)
-write('dist/react.mjs', `import * as React from 'react'\nconst window = { React };\n${js}\nexport const { ${[...names, 'notify', 'dismiss'].join(', ')} } = window.Stylesheet\n`)
+write('dist/react.mjs', `import * as React from 'react'\nconst window = { React };\n${js}\nexport const { ${[...names, 'notify', 'dismiss', 'iconNames'].join(', ')} } = window.Stylesheet\n`)
 for (const [n, d] of Object.entries(icons)) write(`icons/${n}.svg`, `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7a7a74" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg>\n`)
 
 // The design system page

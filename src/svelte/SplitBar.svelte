@@ -5,4 +5,4 @@
   const color = (x) => x.color || SPLIT[parts.indexOf(x) % SPLIT.length]
 </script>
 
-<div class="ss-split"><div class="ss-split-bar" role="img" aria-label={(label ? label + ': ' : '') + shown.map((x) => x.label + ' ' + format(x.value)).join(', ')}>{#each shown as x (x.label)}<span style={'flex-grow:' + x.value + ';background:' + color(x)}></span>{/each}</div><div class="ss-legend" aria-hidden="true">{#each shown as x (x.label)}<span><i class="ss-swatch" style={'background:' + color(x)}></i>{x.label}<b>{format(x.value)}</b></span>{/each}{#if total}<span>{total}</span>{/if}</div></div>
+<div class="ss-split"><div class="ss-split-bar" role="img" aria-label={(label ? label + ': ' : '') + shown.map((x) => x.label + ' ' + format(x.value)).join(', ')}>{#each shown as x}<span style={'flex-grow:' + x.value + ';background:' + color(x)}></span>{/each}</div><div class="ss-legend" aria-hidden="true">{#each shown as x}<span><i class="ss-swatch" style={'background:' + color(x)}></i>{x.label}<b>{format(x.value)}</b></span>{/each}{#if total}<span>{total}</span>{/if}</div></div>

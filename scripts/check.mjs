@@ -22,7 +22,12 @@ for (const t of themes) {
     const ground = mix(v(`accent-ink${a}`), v('page'), 0.025) // the tinted page
     for (const n of ['ink', 'ink-2', 'muted', `accent-ink${a}`, 'good-ink', 'warn-ink', 'bad-ink', 'info-ink']) need(v(n), ground, 4.5, `${n} on the ${a || '-blue'} page`)
     need(v('line-strong'), ground, 3, `line-strong on the ${a || '-blue'} page`)
-    if (a) { on(`on-hero${a}`, [`hero${a}`]); need(mix(v(`on-hero${a}`), v(`hero${a}`), 0.84), v(`hero${a}`), 4.5, `hero note${a}`) }
+    if (a) { on(`on-hero${a}`, [`hero${a}`]); need(mix(v(`on-hero${a}`), v(`hero${a}`), 0.84), v(`hero${a}`), 4.5, `hero note${a}`)
+      // what sits in a Hero: buttons, chips, segments, fields, chart shades
+      const hero = v(`hero${a}`), over = v(`on-hero${a}`)
+      for (const [name, share] of [['button', 0.12], ['sunken', 0.18]]) need(over, mix(over, hero, share), 4.5, `ink on a ${name} in the hero${a}`)
+      need(mix(over, hero, 0.62), hero, 3, `chart shade in the hero${a}`)
+    }
   }
 }
 console.log(`${pairs} pairs checked, ${misses.length} below the floor`)

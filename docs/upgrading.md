@@ -14,6 +14,7 @@ Paper, Crisp and Soft are one look now. Most `ss-` classes and all React parts k
 | `background: var(--page)` on the page | `var(--ground)`, the page color with a trace of the accent |
 | `--radius-2xl` | gone: `--radius-lg` for cards |
 | `--radius-sm` 6, `md` 8, `lg` 10, `xl` 14 | 4, 6, 8, 10 |
+| `--control-sm` 28, `--control-md` 32 | 32, 40 |
 | `--control-lg` 44px | `--control-touch`; `--control-lg` is 48px |
 | Borders on buttons, cards, tags and banners | gone: shadows and fills. Drop rules that set `border-color` on them. |
 | `ThreeStyles` | `BothModes` |

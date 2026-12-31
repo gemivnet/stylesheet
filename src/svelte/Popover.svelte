@@ -1,7 +1,7 @@
 <script>
   import Icon from './Icon.svelte'
   import Slot from './Slot.svelte'
-  import { closeOnOutside, cx } from './util.js'
+  import { closeBox, cx, floatBox } from './util.js'
   let { label, icon, variant, size, end, children } = $props()
   const uid = $props.id()
   const id = uid + '_' // so 's1' + row 1 cannot collide with component 's11'
@@ -9,7 +9,9 @@
   let box = $state()
   let button = $state()
   $effect(() => {
-    if (open) return closeOnOutside(box, button, () => (open = false))
+    if (!open) return
+    const drop = floatBox(box.lastElementChild, button, end), quiet = closeBox(box, button, () => (open = false))
+    return () => { drop(); quiet() }
   })
 </script>
 

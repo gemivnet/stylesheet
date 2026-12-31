@@ -1,3 +1,5 @@
+import { addNote } from '../behavior.mjs'
+
 /* Notes that queue at the bottom and leave by themselves. An error stays until it is closed. */
 let items = $state.raw([])
 let count = 0
@@ -10,7 +12,7 @@ export function dismiss(id) {
 
 export function notify(text, options = {}) {
   const note = { id: ++count, text, tone: options.tone, onUndo: options.onUndo }
-  items = items.slice(-2).concat(note)
+  items = addNote(items, note)
   if (options.tone !== 'bad') setTimeout(() => dismiss(note.id), options.ms || (options.onUndo ? 8000 : 4000))
   return note.id
 }

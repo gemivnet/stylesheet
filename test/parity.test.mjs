@@ -6,14 +6,14 @@ import * as React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { compile } from 'svelte/compiler'
 import { load, warnings } from './svelte.mjs'
+import { reactSource } from '../scripts/lib.mjs'
 import { isSnippet } from '../src/svelte/util.js'
 
 const read = (p) => fs.readFileSync(new URL('../' + p, import.meta.url), 'utf8')
 const names = JSON.parse(read('components/components.json')).map((c) => c.name)
 
 /* React, straight from src/ the way scripts/build.mjs joins it, so a stale dist/ cannot pass or fail this */
-const shape = read('src/chart.mjs').replace(/export .*\n$/, '')
-const js = read('src/sheet.js').replace('/* chart shape (written by scripts/build.mjs) */', () => shape).replace(/\{\} \/\* icons[^*]*\*\//, () => JSON.stringify(JSON.parse(read('icons/icons.json'))))
+const js = reactSource()
 const window = { React }
 new Function('window', 'ResizeObserver', js)(window, class {})
 const S = window.Stylesheet, h = React.createElement

@@ -11,7 +11,7 @@ const svelte = (generate) => ({
     b.onLoad({ filter: /\.svelte(\.js)?$/ }, ({ path }) => {
       const source = fs.readFileSync(path, 'utf8')
       const module = path.endsWith('.js')
-      const out = (module ? compileModule : compile)(source, { generate, filename: path })
+      const out = (module ? compileModule : compile)(source, { generate, filename: path, css: 'injected' })
       if (!module) warnings.push(...out.warnings.filter((w) => path.includes('/src/')).map((w) => `${path}: ${w.code}`))
       return { contents: out.js.code, loader: 'js' }
     })
@@ -21,4 +21,10 @@ const svelte = (generate) => ({
 export async function load(code) {
   const out = await build({ stdin: { contents: code, resolveDir: fileURLToPath(new URL('.', import.meta.url)), loader: 'js' }, bundle: true, write: false, format: 'esm', platform: 'node', plugins: [svelte('server')], logLevel: 'error' })
   return import('data:text/javascript;base64,' + Buffer.from(out.outputFiles[0].contents).toString('base64'))
+}
+
+/** For the browser: one script. */
+export async function bundle(code) {
+  const out = await build({ stdin: { contents: code, resolveDir: fileURLToPath(new URL('.', import.meta.url)), loader: 'js' }, bundle: true, write: false, format: 'iife', platform: 'browser', conditions: ['svelte'], define: { 'process.env.NODE_ENV': '"development"' }, plugins: [svelte('client')], logLevel: 'error' })
+  return out.outputFiles[0].text
 }

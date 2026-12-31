@@ -6,19 +6,19 @@ export type Option = string | { value: string; label: string }
 export type DataColor = 'blue' | 'orange' | 'violet' | 'teal' | 'green' | 'slate' | 'pink' | 'neutral'
 
 export interface IconProps { name: IconName; size?: number; label?: string }
-export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'size'> { variant?: 'quiet' | 'primary' | 'ghost' | 'danger' | 'delete'; size?: 'sm' | 'xs'; icon?: IconName; href?: string }
+export interface ButtonProps extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'size'> { variant?: 'quiet' | 'primary' | 'ghost' | 'danger' | 'delete'; size?: 'sm' | 'xs'; icon?: IconName; href?: string; target?: string; rel?: string; download?: string | boolean }
 export interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> { icon: IconName; label: string; variant?: ButtonProps['variant']; size?: ButtonProps['size'] }
-export interface ConfirmProps { question: string; action: string; onConfirm?: () => void; size?: ButtonProps['size']; defaultAsking?: boolean; children: Node }
+export interface ConfirmProps { question: string; action: string; onConfirm?: () => void; size?: ButtonProps['size']; defaultAsking?: boolean; disabled?: boolean; icon?: IconName; /** what a screen reader says when the button shows only an icon */ label?: string; children: Node }
 export interface SegmentedProps { label: string; options: Option[]; value: string; onChange?: (value: string) => void }
 export interface ChipProps { on?: boolean; onChange?: (on: boolean) => void; children: Node }
-export interface FieldProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'prefix'> { label: string; hint?: string; error?: string; prefix?: Node; suffix?: Node; options?: Option[]; multiline?: boolean; compact?: boolean }
+export interface FieldProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'prefix'> { label: string; hint?: string; error?: string; prefix?: Node; suffix?: Node; options?: Option[]; multiline?: boolean; rows?: number; compact?: boolean }
 export interface CheckboxProps extends React.InputHTMLAttributes<HTMLInputElement> { children: Node }
 export interface SwitchProps extends React.InputHTMLAttributes<HTMLInputElement> { children: Node }
 export interface SheetProps { open?: boolean; onClose: () => void; title: string; modal?: boolean; still?: boolean; children?: Node }
 export interface WellProps { className?: string; children?: Node }
 export interface DotProps { tone?: Tone; label?: string }
 export interface ProgressProps { label: string; value: number; max?: number; behind?: number; text?: string }
-export interface AppShellProps { name: string; logo?: Node; home?: string; nav: { label: string; href: string; icon?: IconName; count?: number; current?: boolean }[]; minHeight?: number; children: Node }
+export interface AppShellProps { name: string; logo?: Node; home?: string; nav: { label: string; href: string; icon?: IconName; count?: number; current?: boolean }[]; /** a plain press calls this and does not follow the link */ onSelect?: (link: NavLink) => void; minHeight?: number; children: Node }
 export interface PageHeaderProps { title: string; actions?: Node; children?: Node }
 export interface PanelProps { title?: string; count?: number | string; actions?: Node; folds?: boolean; defaultOpen?: boolean; children?: Node }
 export interface Tab { label: string; href: string; count?: number; current?: boolean }
@@ -34,7 +34,7 @@ export interface LineChartProps extends ChartProps { fit?: boolean }
 export interface TagProps { tone?: Tone; icon?: IconName; children: Node }
 export interface BannerProps { tone?: Tone; action?: Node; children: Node }
 export interface NoteProps { tone?: Tone; onUndo?: () => void; children: Node }
-export interface DialogProps { open?: boolean; onClose?: () => void; title: string; actions?: Node; still?: boolean; children?: Node }
+export interface DialogProps { open?: boolean; onClose?: () => void; title: string; actions?: Node; still?: boolean; /** a press on the backdrop closes it */ closeOutside?: boolean; children?: Node }
 export interface EmptyStateProps { icon?: IconName; action?: Node; children: Node }
 export interface ChoiceProps extends React.ButtonHTMLAttributes<HTMLButtonElement> { state?: 'picked' | 'right' | 'wrong'; hotkey?: string }
 export interface KeyProps { children: Node }
@@ -79,8 +79,8 @@ export declare function Progress(props: ProgressProps): React.ReactElement
 
 export interface NavLink { label: string; href: string; icon?: IconName; count?: number; current?: boolean }
 export interface HeroProps { label: string; value: Node; note?: Node; tag?: Node; children?: Node }
-export interface NavBarProps { name: string; logo?: Node; home?: string; nav: NavLink[]; children?: Node }
-export interface BottomBarProps { nav: NavLink[] }
+export interface NavBarProps { name: string; logo?: Node; home?: string; nav: NavLink[]; /** a plain press calls this and does not follow the link */ onSelect?: (link: NavLink) => void; children?: Node }
+export interface BottomBarProps { nav: NavLink[]; /** a plain press calls this and does not follow the link */ onSelect?: (link: NavLink) => void; }
 export interface PopoverProps { label: string; icon?: IconName; variant?: ButtonProps['variant']; size?: ButtonProps['size']; end?: boolean; children?: Node }
 export interface MenuItem { label: string; icon?: IconName; sub?: string; tone?: 'bad'; disabled?: boolean; onSelect?: () => void }
 export interface MenuProps { label: string; icon?: IconName; iconOnly?: boolean; variant?: ButtonProps['variant']; size?: ButtonProps['size']; end?: boolean; items: MenuItem[] }
@@ -107,5 +107,6 @@ export declare function Breadcrumbs(props: BreadcrumbsProps): React.ReactElement
 export declare function Skeleton(props: SkeletonProps): React.ReactElement
 export declare function Tooltip(props: TooltipProps): React.ReactElement
 export declare function Notes(): React.ReactElement
+export declare const iconNames: IconName[]
 export declare function notify(text: string, options?: { tone?: Tone; onUndo?: () => void; ms?: number }): number
 export declare function dismiss(id: number): void

@@ -16,11 +16,4 @@ export function matching(items, text) {
    parameters (where to draw, then the row), or in dev mode is `(node, ...args)`; a string function has only the row.
    Function.prototype.toString, because Svelte makes a dev snippet's own toString throw. */
 export const isSnippet = (f) => /^(?:async\s+)?(?:function\b\s*)?[$\w]*\s*\(\s*[$\w]+\s*,/.test(Function.prototype.toString.call(f))
-/* For anything that hangs under a button: outside press, Escape, and focus back to the button. Returns the cleanup. */
-export function closeOnOutside(box, button, close) {
-  const out = (e) => { if (box && !box.contains(e.target)) close() }
-  const esc = (e) => { if (e.key === 'Escape') { e.stopPropagation(); close(); button?.focus() } }
-  document.addEventListener('pointerdown', out)
-  document.addEventListener('keydown', esc, true)
-  return () => { document.removeEventListener('pointerdown', out); document.removeEventListener('keydown', esc, true) }
-}
+export { accepts, closeBox, describe, floatBox, liftNotes, plainPress, pressedOutside, rowKeys, tipOff, tipOn } from '../behavior.mjs'

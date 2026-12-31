@@ -18,15 +18,15 @@ export interface PaletteItem { label: string; group?: string; icon?: IconName; s
 export interface Column<Row = any> { key: string; label: string; number?: boolean; sort?: false; render?: Snippet<[Row]> | ((row: Row) => string | number) }
 
 export interface IconProps { name: IconName; size?: number; label?: string }
-export interface ButtonProps extends Omit<HTMLButtonAttributes, 'size'> { variant?: Variant; size?: Size; icon?: IconName; href?: string; className?: string }
+export interface ButtonProps extends Omit<HTMLButtonAttributes, 'size'> { variant?: Variant; size?: Size; icon?: IconName; href?: string; target?: string; rel?: string; download?: string | boolean; className?: string }
 export interface IconButtonProps extends Omit<HTMLButtonAttributes, 'size'> { icon: IconName; label: string; variant?: Variant; size?: Size; className?: string }
-export interface ConfirmProps { question: string; action: string; onConfirm?: () => void; size?: Size; defaultAsking?: boolean; children?: Snippet }
+export interface ConfirmProps { question: string; action: string; onConfirm?: () => void; size?: Size; defaultAsking?: boolean; disabled?: boolean; icon?: IconName; /** what a screen reader says when the button shows only an icon */ label?: string; children?: Snippet }
 export interface SegmentedProps { label: string; options: Option[]; value?: string; onChange?: (value: string) => void }
 export interface ChipProps { on?: boolean; onChange?: (on: boolean) => void; children?: Snippet }
-export interface FieldProps extends Omit<HTMLInputAttributes, 'prefix' | 'value'> { label: string; value?: any; defaultValue?: any; hint?: string; error?: string; prefix?: Node; suffix?: Node; options?: Option[]; multiline?: boolean; compact?: boolean; rows?: number }
+export interface FieldProps extends Omit<HTMLInputAttributes, 'prefix' | 'value'> { label: string; value?: any; defaultValue?: any; hint?: string; error?: string; prefix?: Node; suffix?: Node; options?: Option[]; multiline?: boolean; compact?: boolean; rows?: number; className?: string }
 export interface CheckboxProps extends HTMLInputAttributes { checked?: boolean; defaultChecked?: boolean; children?: Snippet }
 export type SwitchProps = CheckboxProps
-export interface AppShellProps { name: string; logo?: Node; home?: string; nav: NavLink[]; minHeight?: number; children?: Snippet }
+export interface AppShellProps { name: string; logo?: Node; home?: string; nav: NavLink[]; /** a plain press calls this and does not follow the link */ onSelect?: (link: NavLink) => void; minHeight?: number; children?: Snippet }
 export interface PageHeaderProps { title: string; actions?: Node; children?: Snippet }
 export interface PanelProps { title?: string; count?: number | string; actions?: Node; folds?: boolean; defaultOpen?: boolean; children?: Snippet }
 export interface TabsProps { label?: string; tabs: Tab[]; onSelect?: (tab: Tab) => void }
@@ -46,7 +46,7 @@ export interface LineChartProps extends ChartProps { fit?: boolean }
 export interface TagProps { tone?: Tone; icon?: IconName; children?: Snippet }
 export interface BannerProps { tone?: Tone; action?: Node; children?: Snippet }
 export interface NoteProps { tone?: Tone; onUndo?: () => void; children?: Snippet }
-export interface DialogProps { open?: boolean; onClose?: () => void; title: string; actions?: Node; still?: boolean; children?: Snippet }
+export interface DialogProps { open?: boolean; onClose?: () => void; title: string; actions?: Node; still?: boolean; /** a press on the backdrop closes it */ closeOutside?: boolean; children?: Snippet }
 export interface EmptyStateProps { icon?: IconName; action?: Node; children?: Snippet }
 /** With `onClose`, Close and Escape only ask; without it (plain `bind:open`) they set `open` to false. */
 export interface SheetProps { open?: boolean; onClose?: () => void; title: string; modal?: boolean; still?: boolean; children?: Snippet }
@@ -54,8 +54,8 @@ export interface WellProps { class?: string; className?: string; children?: Snip
 export interface DotProps { tone?: Tone; label?: string }
 export interface ProgressProps { label: string; value: number; max?: number; behind?: number; text?: string }
 export interface HeroProps { label: string; value: Node; note?: Node; tag?: Node; children?: Snippet }
-export interface NavBarProps { name: string; logo?: Node; home?: string; nav: NavLink[]; children?: Snippet }
-export interface BottomBarProps { nav: NavLink[] }
+export interface NavBarProps { name: string; logo?: Node; home?: string; nav: NavLink[]; /** a plain press calls this and does not follow the link */ onSelect?: (link: NavLink) => void; children?: Snippet }
+export interface BottomBarProps { nav: NavLink[]; /** a plain press calls this and does not follow the link */ onSelect?: (link: NavLink) => void; }
 export interface PopoverProps { label: string; icon?: IconName; variant?: Variant; size?: Size; end?: boolean; children?: Snippet }
 export interface MenuProps { label: string; icon?: IconName; iconOnly?: boolean; variant?: Variant; size?: Size; end?: boolean; items: MenuItem[] }
 export interface ComboboxProps { label: string; options: (string | { value: string; label: string; sub?: string })[]; value?: string; onChange?: (value: string) => void; placeholder?: string; hint?: string; max?: number; disabled?: boolean }

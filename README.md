@@ -34,7 +34,7 @@ No build step? Copy `dist/stylesheet.css` and link it. React Native and desktop 
 
 ## Change it
 
-Edit `tokens.json`, `src/` or `components/`. Then `npm install` once, and `npm run build`, `npm run check`, `npm run gallery` and `npm test`. Commit `dist/` and the gallery with the change.
+Edit `tokens.json`, `src/` or `components/`. Then `npm install` once, and `npm run build`, `npm run check`, `npm run gallery`, `npm test` and `npm run test:browser` (`CHROME` is the path of a Chrome if none is installed). Commit `dist/` and the gallery with the change.
 
 ## License
 
